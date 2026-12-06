@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>
+// Remove a copia antiga do site guardada no celular (service worker de versoes anteriores)
+(function(){
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
+    }
+    if (window.caches) { caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }); }
+  } catch (e) {}
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0E14">
+<title>Ganha Mais</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0A0E14;color:#EEF1FB;font-family:system-ui,-apple-system,Roboto,Arial,sans-serif}
+#app{max-width:440px;margin:0 auto;padding:16px 16px 150px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#F7D774,#E9B949);color:#0A0E14;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.pill{display:flex;align-items:center;gap:8px;background:#121826;border:1px solid #1E2636;border-radius:999px;padding:6px 12px}
+.pill b{font-size:15px;color:#fff;display:block;line-height:1.1}
+.pill small{font-size:11px;color:#22C55E;display:block;line-height:1.2}
+.ico{width:40px;height:40px;border-radius:12px;background:#121826;border:1px solid #1E2636;display:flex;align-items:center;justify-content:center;color:#EEF1FB;font-size:16px}
+h1{font-size:26px;line-height:1.2;margin:8px 0 6px}
+.sub{color:#8A94A8;font-size:14px;margin:0 0 16px}
+.card{background:#121826;border:1px solid #1E2636;border-radius:18px;padding:18px;margin-bottom:12px}
+.rot{font-size:12px;color:#8A94A8;margin-bottom:6px}
+.valor{font-size:30px;font-weight:800;color:#fff}
+.btn{display:inline-block;background:#22C55E;color:#06210F;border:0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:14px;cursor:pointer}
+.btn.sec{background:#1E2636;color:#EEF1FB}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.grid .card{margin:0}
+.mini{font-size:22px;font-weight:800;color:#fff}
+.mini-l{font-size:12px;color:#8A94A8;margin-top:6px}
+.tarefa{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tarefa h3{margin:0 0 4px;font-size:16px}
+.tarefa p{margin:0;color:#8A94A8;font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#1E2636;color:#8A94A8;margin-right:4px}
+.tag.verde{background:#15301F;color:#22C55E}
+.login input{width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px}
+.erro{color:#FF8A8A;font-size:13px;min-height:18px}
+.nav{position:fixed;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;background:#0A0E14;border-top:1px solid #1E2636;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;background:none;border:0;color:#8A94A8;font-size:12px;font-weight:700;padding:8px 2px;cursor:pointer}
+.nav button.ativo{color:#22C55E}
+
+.abas{display:flex;gap:8px;background:#121826;border:1px solid #1E2636;border-radius:999px;padding:5px;margin:0 0 14px}
+.aba{flex:1;border:0;background:transparent;color:#8A94A8;font-weight:700;font-size:14px;padding:10px;border-radius:999px;cursor:pointer}
+.aba.on{background:#22C55E;color:#06210F}
+.pedido{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pedido h3{margin:0 0 4px;font-size:15px}
+.pedido p{margin:0;color:#8A94A8;font-size:12.5px}
+.st{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st.rev{background:#1B2547;color:#7FB2FF}
+.st.pago{background:#15301F;color:#22C55E}
+.st.rej{background:#3A1B1B;color:#FF8A8A}
+.st.exp{background:#1E2636;color:#8A94A8}
+.total{background:#121826;border:1px solid #1E2636;border-radius:18px;padding:14px 16px;margin:0 0 14px;color:#8A94A8;font-size:14px}
+.total b{color:#22C55E}
+
+
+.btn-atualizar{background:#121826;color:#22C55E;border:1px solid #1E2636;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.topo{position:relative}
+
+/* 5.1 - cabecalho cabe em uma linha: nome, moedas e botoes sem quebrar */
+.topo{flex-wrap:nowrap;gap:8px}
+.topo .marca{min-width:0;flex:1 1 auto}
+.topo .marca span,.topo .marca{white-space:nowrap}
+.topo .marca{font-size:16px}
+.topo .pill{padding:5px 10px;flex:none}
+.pill b,.pill small{white-space:nowrap}
+.btn-atualizar{padding:7px 10px;font-size:12px;flex:none}
+.ico{flex:none}
+.admin-corpo{margin-top:12px}
+
+.car{position:relative;background:linear-gradient(135deg,#1B2547,#121826);border:1px solid #1E2636;border-radius:18px;padding:18px;margin-bottom:12px;min-height:150px}
+.car-slide{display:none}
+.car-slide.on{display:block}
+.car-dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.car-dot{width:7px;height:7px;border-radius:50%;background:#1E2636;display:inline-block}
+.car-dot.on{background:#22C55E}
+
+.card{border-color:#1C2538!important;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.saldo-card{padding:14px 16px;border-color:rgba(233,185,73,.28)!important;background:linear-gradient(135deg,#17202F,#111827)!important}
+.saldo-linha{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.valor-pequeno{font-size:24px;font-weight:800;color:#fff;line-height:1.2}
+.btn-pequeno{padding:8px 12px;font-size:13px;white-space:nowrap}
+.car{border-color:rgba(233,185,73,.22)!important}
+</style>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<nav class="nav" id="nav">
+  <button data-t="inicio" class="ativo">Início</button>
+  <button data-t="tarefas">Tarefas</button>
+  <button data-t="convidar">Convidar</button>
+  <button data-t="extrato">Extrato</button>
+  <button data-t="saque">Saque</button>
+  <button data-t="perfil">Perfil</button>
+</nav>
+<script>
+// Ganha Mais - nova versao. Usa o MESMO banco de dados (Firebase), para nao perder cadastros, saldos e tarefas.
+firebase.initializeApp({
+  apiKey: "AIzaSyAjptAq1R1wWbvD5Wgv-OAFji9lyzyPGCg",
+  authDomain: "ganha-mais-445e8.firebaseapp.com",
+  databaseURL: "https://ganha-mais-445e8-default-rtdb.firebaseio.com",
+  projectId: "ganha-mais-445e8",
+  storageBucket: "ganha-mais-445e8.firebasestorage.app",
+  messagingSenderId: "350630040262",
+  appId: "1:350630040262:web:5ec5129578ac73431fbdc7"
+});
+const db = firebase.database();
+const P_POR_REAL = 1000;
+const APP_VERSAO = '5.22'; // 1.000 pontos = R$ 1,00
+
+let usuario = null;   // { id, nome, contato, pontos }
+let tela = 'inicio';
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reais = (p) => (Number(p || 0) / P_POR_REAL).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const normal = (s) => String(s || '').trim().toLowerCase();
+
+// ---------- Entrar ----------
+function telaEntrar(msg = '') {
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Entrar</h1>
+    <p class="sub">Use o e-mail ou telefone e a senha da sua conta.</p>
+    <div class="card login">
+      <input id="contato" placeholder="E-mail ou telefone" autocomplete="username">
+      <input id="senha" type="password" placeholder="Senha" autocomplete="current-password">
+      <div class="erro" id="erro">${esc(msg)}</div>
+      <button class="btn" id="btnEntrar">Entrar</button>
+      <button class="btn sec" id="btnCriar" style="margin-top:10px;width:100%">Criar conta</button>
+    </div>`;
+  $('#btnEntrar').onclick = entrar;
+  $('#btnCriar').onclick = telaCadastro;
+}
+
+async function entrar() {
+  const contato = normal($('#contato').value);
+  const senha = $('#senha').value;
+  $('#erro').textContent = '';
+  if (!contato || !senha) { $('#erro').textContent = 'Preencha os dois campos.'; return; }
+  try {
+    const snap = await db.ref('usuarios').once('value');
+    let achado = null;
+    snap.forEach(u => { const d = u.val() || {}; if (!achado && normal(d.contato) === contato) achado = { id: u.key, d }; });
+    if (!achado) { $('#erro').textContent = 'Conta não encontrada.'; return; }
+    if (achado.d.bloqueado) { $('#erro').textContent = 'Conta bloqueada. Fale com o suporte.'; return; }
+    if (String(achado.d.senha || '') !== senha) { $('#erro').textContent = 'Senha incorreta.'; return; }
+    usuario = { id: achado.id, nome: achado.d.nome || 'Usuário', contato: achado.d.contato, pontos: Number(achado.d.pontos || 0) };
+    try { localStorage.setItem('gm_login', JSON.stringify({ id: usuario.id })); } catch (e) {}
+    iniciar();
+  } catch (e) { $('#erro').textContent = 'Não deu para entrar. Tente de novo.'; }
+}
+
+// ---------- Início ----------
+async function telaInicio() {
+  const { lista, and, provas } = await carregarDados();
+  const linkGrupo = (await db.ref('config/linkGrupo').once('value')).val() || 'https://t.me/ganhamaisoficial2';
+  const cfgCar = (await db.ref('config/grupoCarrossel').once('value')).val() || {};
+  const ckAtual = (await db.ref('usuarios/' + usuario.id + '/checkin').once('value')).val() || {};
+  const ckPendente = ckAtual.ultimo !== ckHoje();
+  let temAvisoNovo = false;
+  try {
+    const ult = (await db.ref('avisosHistorico').orderByChild('data').limitToLast(1).once('value')).val() || {};
+    const k = Object.keys(ult)[0];
+    const dataUlt = k ? Number((ult[k] || {}).data) || 0 : 0;
+    temAvisoNovo = dataUlt > (Number(localStorage.getItem('avisosVistos')) || 0);
+  } catch (e) {}
+  const slidesInicio = [
+    { titulo: 'Convide e ganhe R$ 1,00', texto: 'Por cada amigo ativo, direto no seu saldo.', acao: 'Convidar', data: 'convidar' },
+    { titulo: 'Tarefas novas todo dia', texto: 'Faça, envie o print e receba.', acao: 'Ver tarefas', data: 'tarefas' }
+  ];
+  if (cfgCar.ativo !== false) slidesInicio.push({ titulo: 'Entre no grupo oficial', texto: 'Avisos e novidades em primeira mão.', acao: 'Entrar', link: cfgCar.link || linkGrupo });
+  const aprovadas = provas.filter(p => p.status === 'aprovado').length;
+  $('#app').innerHTML = `
+    <div class="topo">
+      <div class="marca"><div class="logo">G+</div>Ganha Mais</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="pill"><div><b>${Number(usuario.pontos).toLocaleString('pt-BR')}</b><small>≈ R$ ${reais(usuario.pontos)}</small></div></div>
+        <button class="ico" id="btnCkTopo" aria-label="Check-in" style="position:relative;border:0;cursor:pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EEF1FB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M9 15l2 2 4-4"/></svg>
+          ${ckPendente ? '<span style="position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#EF4444"></span>' : ''}
+        </button>
+        <button class="ico" id="btnAvisos" aria-label="Avisos" style="position:relative;border:0;cursor:pointer;font-size:16px">🔔${temAvisoNovo ? '<span style="position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#EF4444"></span>' : ''}</button>
+      </div>
+    </div>
+
+    <div class="card saldo-card">
+      <div class="saldo-linha">
+        <div><div class="rot">Saldo disponível</div><div class="valor-pequeno">R$ ${reais(usuario.pontos)}</div></div>
+        <button class="btn btn-pequeno" data-t="saque">Minha conta →</button>
+      </div>
+      <div class="rot" style="margin-top:8px">${usuario.pontos >= 10000 ? 'Você já pode sacar' : 'Faltam R$ ' + reais(10000 - usuario.pontos) + ' para sacar'}</div>
+    </div>
+
+
+
+    ${carrosselHTML(slidesInicio)}
+    <h2 style="font-size:18px;margin:18px 0 10px">Tarefas disponíveis</h2>
+    <div class="abas" style="margin-bottom:12px">${['Todas','Fácil','Médio','Difícil'].map(n => `<button class="aba ${(window.__filtroNivel || 'Todas') === n ? 'on' : ''}" data-nivel="${n}">${n}</button>`).join('')}</div>
+    ${lista.length ? filtrarNivel(lista).map(t => tarefaCardHTML(t, and[t.key], statusDaTarefa(provas, t.key))).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhuma tarefa disponível agora.</p></div>'}
+  `;
+  window.__slidesCar = slidesInicio;
+  carrosselSwipe();
+  const btnCk = document.getElementById('btnCkTopo');
+  if (btnCk) btnCk.onclick = () => mostrar('checkin');
+  const btnAv = document.getElementById('btnAvisos');
+  if (btnAv) btnAv.onclick = () => mostrar('avisos');
+  carrosselIniciar(slidesInicio);
+  mostrarAviso();
+}
+
+// ---------- Criar conta ----------
+function telaCadastro(msg = '') {
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Criar conta</h1>
+    <p class="sub">Leva menos de um minuto. Depois você já entra no app.</p>
+    <div class="card login">
+      <input id="c-nome" placeholder="Nome completo" autocomplete="name">
+      <input id="c-contato" placeholder="E-mail ou telefone" autocomplete="username">
+      <input id="c-senha" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="new-password">
+      <input id="c-codigo" placeholder="Código de convite (opcional)" autocomplete="off" value="${esc(new URLSearchParams(location.search).get('ref') || '')}">
+      <div class="erro" id="erro">${esc(msg)}</div>
+      <button class="btn" id="btnCadastrar" style="width:100%">Criar minha conta</button>
+      <button class="btn sec" id="btnVoltar" style="margin-top:10px;width:100%">Já tenho conta</button>
+    </div>`;
+  $('#btnVoltar').onclick = () => telaEntrar();
+  $('#btnCadastrar').onclick = cadastrar;
+}
+
+function nomeValido(n) { return n.split(/\s+/).filter(Boolean).length >= 2 && n.length >= 5; }
+
+async function cadastrar() {
+  const nome = $('#c-nome').value.trim();
+  const contato = normal($('#c-contato').value);
+  const senha = $('#c-senha').value;
+  $('#erro').textContent = '';
+  if (!nomeValido(nome)) { $('#erro').textContent = 'Digite seu nome completo (nome e sobrenome).'; return; }
+  if (!contato) { $('#erro').textContent = 'Digite seu e-mail ou telefone.'; return; }
+  const soNum = contato.replace(/[\s()\-]/g, '');
+  if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contato) || /^\+?\d{10,13}$/.test(soNum))) { $('#erro').textContent = 'Digite um e-mail ou telefone válido.'; return; }
+  if (senha.length < 6) { $('#erro').textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+  try {
+    const snap = await db.ref('usuarios').once('value');
+    let existe = false;
+    snap.forEach(u => { if (normal((u.val() || {}).contato) === contato) existe = true; });
+    if (existe) { $('#erro').textContent = 'Já existe uma conta com este e-mail ou telefone.'; return; }
+    let convidou = null;
+    const cod = ($('#c-codigo').value || '').trim().toUpperCase();
+    if (cod.length >= 4) { try { const m = await db.ref('refConvites/' + cod).once('value'); if (m.exists()) convidou = m.val(); } catch (e) {} }
+    const uid = db.ref('usuarios').push().key;
+    await db.ref('usuarios/' + uid).set({
+      nome: nome, contato: contato, senha: senha, pontos: 0,
+      admin: contato === 'victormarinhovv@gmail.com', convidou: convidou, convidados: 0, ativos: 0,
+      dataCadastro: firebase.database.ServerValue.TIMESTAMP
+    });
+    if (convidou) { try { await db.ref('usuarios/' + convidou + '/convidados').transaction(v => (Number(v) || 0) + 1); } catch (e) {} }
+    usuario = { id: uid, nome: nome, contato: contato, pontos: 0 };
+    try { localStorage.setItem('gm_login', JSON.stringify({ id: uid })); } catch (e) {}
+    mostrar('inicio');
+  } catch (e) { $('#erro').textContent = 'Não deu para criar a conta. Tente de novo.'; }
+}
+
+// ---------- Tarefas ----------
+const MIN = 60000;
+function tarefaCardHTML(t, andamentoDaTarefa) {
+  const esgotada = t.vagas && (Number(t.usadas) || 0) >= Number(t.vagas);
+  const emAndamento = andamentoDaTarefa && Date.now() <= andamentoDaTarefa.fim;
+  const botao = esgotada ? '<button class="btn sec" disabled>Limite atingido</button>'
+    : emAndamento ? '<button class="btn sec" disabled>Em andamento</button>'
+    : `<button class="btn" data-fazer="${esc(t.key)}">Fazer +${Number(t.pontos || 0)}</button>`;
+  return `
+    <div class="card tarefa">
+      <div style="min-width:0">
+        <div>${t.selo ? `<span class="tag verde">${esc(t.selo)}</span>` : ''}<span class="tag">${esc(t.nivel || 'Fácil')}</span>${t.vagas ? `<span class="tag">${esc(t.vagas)} vagas</span>` : ''}</div>
+        <h3>${esc(t.titulo || 'Tarefa')}</h3>
+        <p>${esc(t.descricao || '')}</p>
+      </div>
+      <div>${botao}</div>
+    </div>`;
+}
+
+
+let abaTarefas = 'tarefas';
+
+function abasHTML() {
+  return `<div class="abas">
+    <button class="aba ${abaTarefas === 'tarefas' ? 'on' : ''}" data-aba="tarefas">Minhas tarefas</button>
+    <button class="aba ${abaTarefas === 'pedidos' ? 'on' : ''}" data-aba="pedidos">Meus pedidos</button>
+  </div>`;
+}
+
+async function carregarDados() {
+  const [tSnap, aSnap, pSnap, gSnap] = await Promise.all([
+    db.ref('tarefas').once('value'),
+    db.ref('usuarios/' + usuario.id + '/andamento').once('value'),
+    db.ref('provas').orderByChild('uid').equalTo(usuario.id).once('value'),
+    db.ref('usuarios/' + usuario.id + '/ganhos').once('value')
+  ]);
+  const ganhosExtra = [];
+  gSnap.forEach(g => { ganhosExtra.push({ key: g.key, ...(g.val() || {}) }); });
+  ganhosExtra.sort((x, y) => (Number(y.data) || 0) - (Number(x.data) || 0));
+  const lista = [];
+  tSnap.forEach(t => { const v = t.val() || {}; if (v.ativa !== false) lista.push({ key: t.key, ...v }); });
+  lista.reverse();
+  const and = {};
+  aSnap.forEach(a => { and[a.key] = a.val() || {}; });
+  const provas = [];
+  pSnap.forEach(p => { provas.push({ key: p.key, ...(p.val() || {}) }); });
+  provas.sort((x, y) => (Number(y.data) || 0) - (Number(x.data) || 0));
+  return { lista, and, provas, ganhosExtra };
+}
+
+// tarefa que ja tem print enviado (pendente ou aprovada) nao aparece mais em andamento
+function statusDaTarefa(provas, tid) {
+  const p = provas.find(x => x.tarefaId === tid && x.status !== 'rejeitado');
+  return p ? p.status : null;
+}
+
+async function telaCheckin() {
+  $('#app').innerHTML = `<div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Check-in</h1><p class="sub">Resgate todo dia e aumente sua sequência.</p>`;
+  $('#app').insertAdjacentHTML('beforeend', await checkinHTML());
+}
+
+async function telaTarefas() {
+  const { lista, and, provas, ganhosExtra } = await carregarDados();
+  const agora = Date.now();
+  let corpo = '';
+  if (abaTarefas === 'tarefas') {
+    const ativos = Object.keys(and).filter(k => and[k].fim && agora <= and[k].fim && !statusDaTarefa(provas, k));
+    const emAndamentoHTML = ativos.length ? `
+      <h2 style="font-size:18px;margin:6px 0 10px">Em andamento</h2>
+      ${ativos.map(k => {
+        const min = Math.max(1, Math.ceil((and[k].fim - agora) / MIN));
+        return `<div class="card tarefa"><div><h3>${esc(and[k].titulo || 'Tarefa')}</h3><p>Faltam ${min} min · +${Number(and[k].pontos || 0)} pontos</p></div><button class="btn" data-print="${esc(k)}" data-titulo="${esc(and[k].titulo || '')}" data-pontos="${Number(and[k].pontos || 0)}">Enviar print</button></div>`;
+      }).join('')}` : '';
+    corpo = `${emAndamentoHTML}
+      <h2 style="font-size:18px;margin:14px 0 10px">Disponíveis</h2>
+      ${lista.length ? filtrarNivel(lista).map(t => tarefaCardHTML(t, and[t.key], statusDaTarefa(provas, t.key))).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhuma tarefa disponível agora.</p></div>'}`;
+  } else {
+    corpo = pedidosHTML(provas, and, lista, agora, ganhosExtra);
+  }
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Tarefas</h1>
+    <p class="sub">Escolha uma tarefa, faça no tempo indicado e envie o comprovante.</p>
+    ${abasHTML()}
+    ${corpo}`;
+}
+
+function pedidosHTML(provas, and, lista, agora, ganhosExtra) {
+  const nomeTarefa = (tid, titulo) => titulo || (lista.find(t => t.key === tid) || {}).titulo || 'Tarefa';
+  const quando = (ts) => ts ? new Date(Number(ts)).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  const revisao = provas.filter(p => p.status === 'pendente');
+  const pagas = provas.filter(p => p.status === 'aprovado');
+  const total = pagas.reduce((s, p) => s + (Number(p.pontos) || 0), 0) + (ganhosExtra || []).reduce((s, g) => s + (Number(g.pts) || 0), 0);
+  const expiradas = Object.keys(and).filter(k => and[k].fim && agora > and[k].fim && !statusDaTarefa(provas, k));
+
+  const linha = (titulo, pontos, data, rotulo, classe) => `
+    <div class="card pedido"><div style="min-width:0"><h3>${esc(titulo)}</h3><p>${quando(data)}</p></div>
+    <div style="text-align:right"><div style="font-weight:800;color:#fff">+${Number(pontos || 0)}</div><span class="st ${classe}">${rotulo}</span></div></div>`;
+
+  let html = `<div class="total">Você já ganhou <b>R$ ${reais(total)}</b> com tarefas aprovadas.</div>`;
+  if (revisao.length) {
+    html += '<h2 style="font-size:18px;margin:6px 0 10px">Em revisão</h2>';
+    html += revisao.map(p => linha(nomeTarefa(p.tarefaId, p.tarefaNome), p.pontos, p.data, 'Em revisão (até 24 h)', 'rev')).join('');
+  }
+  if (expiradas.length) {
+    html += '<h2 style="font-size:18px;margin:14px 0 10px">Expiradas</h2>';
+    html += expiradas.map(k => linha(and[k].titulo || 'Tarefa', and[k].pontos, and[k].fim, 'Expirada', 'exp')).join('');
+  }
+  html += '<h2 style="font-size:18px;margin:14px 0 10px">Histórico</h2>';
+  const hist = provas.filter(p => p.status !== 'pendente');
+  html += hist.length ? hist.map(p => linha(nomeTarefa(p.tarefaId, p.tarefaNome), p.pontos, p.data,
+      p.status === 'aprovado' ? 'Pago' : 'Rejeitado', p.status === 'aprovado' ? 'pago' : 'rej')).join('')
+    : '<div class="card"><p class="sub" style="margin:0">Nenhuma tarefa concluída ainda.</p></div>';
+  return html;
+}
+
+function tarefaCardHTML(t, andamentoDaTarefa, status) {
+  const esgotada = t.vagas && (Number(t.usadas) || 0) >= Number(t.vagas);
+  const emAndamento = andamentoDaTarefa && Date.now() <= andamentoDaTarefa.fim && !status;
+  let botao;
+  if (status === 'pendente') botao = '<button class="btn sec" disabled>Em revisão</button>';
+  else if (status === 'aprovado') botao = '<button class="btn sec" disabled>Concluída</button>';
+  else if (esgotada) botao = '<button class="btn sec" disabled>Limite atingido</button>';
+  else if (emAndamento) botao = '<button class="btn sec" disabled>Em andamento</button>';
+  else if (andamentoDaTarefa && andamentoDaTarefa.fim && Date.now() > andamentoDaTarefa.fim) botao = '<button class="btn sec" disabled>Expirada</button>';
+  else botao = `<button class="btn" data-fazer="${esc(t.key)}">Fazer +${Number(t.pontos || 0)}</button>`;
+  return `
+    <div class="card tarefa">
+      <div style="min-width:0">
+        <div>${t.selo ? `<span class="tag verde">${esc(t.selo)}</span>` : ''}<span class="tag">${esc(t.nivel || 'Fácil')}</span>${t.vagas ? `<span class="tag">${esc(t.vagas)} vagas</span>` : ''}</div>
+        <h3>${esc(t.titulo || 'Tarefa')}</h3>
+        <p>${esc(t.descricao || '')}</p>
+      </div>
+      <div>${botao}</div>
+    </div>`;
+}
+
+// ---------- Enviar print ----------
+function escolherPrint(tid, titulo, pontos) {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/*';
+  inp.onchange = () => { if (inp.files && inp.files[0]) enviarPrint(tid, titulo, pontos, inp.files[0]); };
+  inp.click();
+}
+
+async function enviarPrint(tid, titulo, pontos, arquivo) {
+  alert('Enviando o print...');
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(arquivo); });
+    const escala = Math.min(1, 1080 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * escala); c.height = Math.round(img.height * escala);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+    let urlFoto = c.toDataURL('image/jpeg', 0.7);
+    try {
+      const ref = firebase.storage().ref('comprovantes/' + usuario.id + '/' + Date.now() + '.jpg');
+      await ref.put(blob, { contentType: 'image/jpeg' });
+      urlFoto = await ref.getDownloadURL();
+    } catch (e) { /* se a foto nao subir para o armazenamento, guarda a versao pequena no registro */ }
+    await db.ref('provas').push({
+      uid: usuario.id, nome: usuario.nome, tarefaId: tid, tarefaNome: String(titulo || '').slice(0, 120),
+      pontos: Number(pontos) || 0, urlFoto: urlFoto, status: 'pendente',
+      data: firebase.database.ServerValue.TIMESTAMP
+    });
+    try { await db.ref('tarefas/' + tid + '/usadas').transaction(v => (Number(v) || 0) + 1); } catch (e) {}
+    alert('Print enviado! Sua tarefa vai para revisão (até 24 horas).');
+    telaTarefas();
+  } catch (e) { alert('Não deu para enviar o print. Tente de novo.'); }
+}
+
+async function fazerTarefa(tid) {
+  try {
+    const t = (await db.ref('tarefas/' + tid).once('value')).val();
+    if (!t) { alert('Essa tarefa não existe mais.'); return; }
+    if (t.vagas && (Number(t.usadas) || 0) >= Number(t.vagas)) { alert('Limite de pessoas atingido para esta tarefa.'); return; }
+    const ref = db.ref('usuarios/' + usuario.id + '/andamento/' + tid);
+    const a = (await ref.once('value')).val();
+    if (a && a.fim && Date.now() > a.fim) { alert('O tempo desta tarefa acabou.'); return; }
+    if (!a) {
+      const tempo = Math.max(1, Number(t.tempoMin) || 30);
+      await ref.set({ tarefaId: tid, titulo: t.titulo || 'Tarefa', pontos: Number(t.pontos) || 0, inicio: Date.now(), fim: Date.now() + tempo * MIN });
+    }
+    telaTarefas();
+  } catch (e) { alert('Não deu para começar a tarefa. Tente de novo.'); }
+}
+
+
+// ---------- Check-in diario ----------
+const CK_VALORES = [20, 25, 30, 35, 40, 50, 150];
+function ckData(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function ckHoje() { return ckData(new Date()); }
+function ckOntem() { const d = new Date(); d.setDate(d.getDate()-1); return ckData(d); }
+
+async function checkinHTML() {
+  const ck = (await db.ref('usuarios/' + usuario.id + '/checkin').once('value')).val() || {};
+  const hoje = ckHoje(), ontem = ckOntem();
+  const jaHoje = ck.ultimo === hoje;
+  const dias = Number(ck.dias) || 0;
+  const prox = (ck.ultimo === ontem && dias < 7) ? dias + 1 : 1;
+  const valor = CK_VALORES[prox - 1];
+  const seq = (jaHoje || ck.ultimo === ontem) ? dias : 0;
+  let botao;
+  if (!jaHoje) botao = `<button class="btn" data-ck="resgatar">Resgatar +${valor}</button>`;
+  else if (!ck.multiplicado) botao = `<button class="btn" data-ck="multiplicar">Multiplicar meus ganhos (+5 amanhã)</button>`;
+  else botao = '<button class="btn sec" disabled>Volte amanhã</button>';
+  return `<div class="card" id="ckCard">
+    <div class="rot">Check-in diário · ${seq} dia(s) seguidos</div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 14px">
+      ${CK_VALORES.map((v,i)=>`<div style="text-align:center;border-radius:10px;padding:6px 0;font-size:11px;background:${i<seq?'#15301F':'#1E2636'};color:${i<seq?'#22C55E':'#8A94A8'}">${v}</div>`).join('')}
+    </div>
+    ${botao}
+  </div>`;
+}
+
+async function registrarGanho(tipo, pts, rotulo) {
+  try { await db.ref('usuarios/' + usuario.id + '/ganhos').push({ tipo: tipo, pts: Number(pts) || 0, rotulo: rotulo, data: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
+}
+
+
+function mostrarCheckinConcluido(prox, total) {
+  const proximo = prox < 7 ? prox + 1 : 1;
+  const amanha = CK_VALORES[proximo - 1];
+  const ov = abrirModal(`
+    <div class="rot">Check-in concluído</div>
+    <div style="font-size:22px;font-weight:800;margin:6px 0 10px">Você ganhou +${total}</div>
+    <div class="sub" style="margin:0 0 14px">Amanhã cai +${amanha}. Se você multiplicar hoje, amanhã cai +${amanha + 5}.</div>
+    <button class="btn" id="ckMult" style="width:100%">Multiplicar meus ganhos (+5 amanhã)</button>
+    <button class="btn sec" id="ckFechar" style="width:100%;margin-top:10px">Fechar</button>`);
+  ov.querySelector('#ckFechar').onclick = () => { fecharModal(); telaCheckin(); };
+  ov.querySelector('#ckMult').onclick = () => { fecharModal(); multiplicarCheckin(); };
+}
+
+let ckOcupado = false;
+
+async function resgatarCheckin() {
+  if (ckOcupado) return;
+  ckOcupado = true;
+  try {
+    const ref = db.ref('usuarios/' + usuario.id + '/checkin');
+    let reivindicado = null;
+    const r = await ref.transaction(cur => {
+      cur = cur || {};
+      if (cur.ultimo === ckHoje()) return;            // ja resgatou hoje: aborta
+      const dias = Number(cur.dias) || 0;
+      const prox = (cur.ultimo === ckOntem() && dias < 7) ? dias + 1 : 1;
+      const valor = CK_VALORES[prox - 1];
+      const bonus = (cur.bonusAmanha && cur.ultimo === ckOntem()) ? 5 : 0;
+      reivindicado = { prox: prox, valor: valor, bonus: bonus };
+      return { dias: prox, ultimo: ckHoje(), multiplicado: false, valorHoje: valor, bonusAmanha: false };
+    });
+    if (!r.committed || !reivindicado) { alert('Você já resgatou hoje.'); return; }
+    const total = reivindicado.valor + reivindicado.bonus;
+    await db.ref('usuarios/' + usuario.id + '/pontos').transaction(v => (Number(v) || 0) + total);
+    await registrarGanho('checkin', reivindicado.valor, 'Check-in do dia ' + reivindicado.prox);
+    if (reivindicado.bonus) await registrarGanho('bonus', reivindicado.bonus, 'Bônus do dia anterior (multiplicar)');
+    usuario.pontos += total;
+    mostrarCheckinConcluido(reivindicado.prox, total);
+  } catch (e) { alert('Não deu para resgatar. Tente de novo.'); }
+  finally { ckOcupado = false; }
+}
+
+let multOcupado = false;
+
+async function multiplicarCheckin() {
+  if (multOcupado) return;
+  multOcupado = true;
+  try {
+    const ref = db.ref('usuarios/' + usuario.id + '/checkin');
+    let ok = false;
+    const r = await ref.transaction(cur => {
+      cur = cur || {};
+      ok = false;
+      if (cur.ultimo !== ckHoje() || cur.multiplicado) return;
+      ok = true;
+      return Object.assign({}, cur, { multiplicado: true, bonusAmanha: true });
+    });
+    if (!r.committed || !ok) { alert('Já multiplicado hoje.'); return; }
+    alert('Bônus de +5 será creditado no seu próximo check-in, amanhã.');
+    telaCheckin();
+  } catch (e) { alert('Não deu para multiplicar. Tente de novo.'); }
+  finally { multOcupado = false; }
+}
+
+
+function validaChavePix(tipo, chave) {
+  const so = chave.replace(/[\s.\-()]/g, '');
+  if (tipo === 'CPF') return /^\d{11}$/.test(so) ? '' : 'CPF deve ter 11 números.';
+  if (tipo === 'TELEFONE') return /^\+?\d{10,13}$/.test(so) ? '' : 'Telefone deve ter DDD e número (10 ou 11 dígitos).';
+  if (tipo === 'E-MAIL') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(chave) ? '' : 'Digite um e-mail válido como chave Pix.';
+  if (tipo === 'ALEATÓRIA') return chave.length >= 32 ? '' : 'Chave aleatória deve ter pelo menos 32 caracteres.';
+  return 'Escolha o tipo da chave Pix.';
+}
+
+// ---------- Saque ----------
+const SAQUE_MIN_REAL = 10;
+let sacando = false;
+
+async function telaSaque(msg = '') {
+  const salvo = (() => { try { return JSON.parse(localStorage.getItem('dadosSaque_' + usuario.id) || 'null') || {}; } catch (e) { return {}; } })();
+  const saquesSnap = await db.ref('saques').orderByChild('uid').equalTo(usuario.id).once('value');
+  const saques = [];
+  saquesSnap.forEach(s => { saques.push({ key: s.key, ...(s.val() || {}) }); });
+  saques.sort((x, y) => (Number(y.data) || 0) - (Number(x.data) || 0));
+  const rot = { pendente: 'Pendente', pago: 'Pago', rejeitado: 'Rejeitado' };
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Saque</h1>
+    <div class="card"><div class="rot">Saldo disponível</div><div class="valor">R$ ${reais(usuario.pontos)}</div></div>
+    <div class="card login">
+      <input id="s-valor" type="number" step="0.01" min="10" placeholder="Valor em R$ (mínimo 10,00)">
+      <input id="s-nome" placeholder="Nome completo" value="${esc(salvo.nome || usuario.nome)}">
+      <select id="s-tipo" style="width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px">
+        <option value="">Tipo de chave Pix</option>
+        <option ${salvo.tipoChave==='CPF'?'selected':''}>CPF</option>
+        <option ${salvo.tipoChave==='E-MAIL'?'selected':''}>E-MAIL</option>
+        <option ${salvo.tipoChave==='TELEFONE'?'selected':''}>TELEFONE</option>
+        <option ${salvo.tipoChave==='ALEATÓRIA'?'selected':''}>ALEATÓRIA</option>
+      </select>
+      <input id="s-chave" placeholder="Chave Pix" value="${esc(salvo.chavePix || '')}">
+      <div class="erro" id="erro">${esc(msg)}</div>
+      <button class="btn" id="btnSacar" style="width:100%">Sacar</button>
+    </div>
+    <h2 style="font-size:18px;margin:14px 0 10px">Meus saques</h2>
+    ${saques.length ? saques.map(s => `<div class="card pedido"><div><h3>R$ ${reais(s.valor*P_POR_REAL)}</h3><p>${new Date(Number(s.data)||0).toLocaleString('pt-BR')}</p></div><span class="st ${s.status==='pago'?'pago':s.status==='rejeitado'?'rej':'rev'}">${rot[s.status]||'Pendente'}</span></div>`).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhum saque ainda.</p></div>'}`;
+  $('#btnSacar').onclick = sacar;
+  try {
+    const fSnap = await db.ref('feedSaques').orderByChild('data').limitToLast(10).once('value');
+    const feed = []; fSnap.forEach(f => feed.push(f.val() || {}));
+    feed.sort((x, y) => (Number(y.data) || 0) - (Number(x.data) || 0));
+    if (feed.length) {
+      $('#app').insertAdjacentHTML('beforeend', `
+        <h2 style="font-size:18px;margin:18px 0 10px">Saques recentes</h2>
+        ${feed.map(f => `<div class="card pedido"><div><h3>${esc(f.nome || '')}</h3><p>${new Date(Number(f.data) || 0).toLocaleString('pt-BR')}</p></div><div style="font-weight:800;color:#22C55E">R$ ${reais((Number(f.valor) || 0) * P_POR_REAL)}</div></div>`).join('')}`);
+    }
+  } catch (e) {}
+}
+
+async function sacar() {
+  if (sacando) return;
+  const erro = (t) => { $('#erro').textContent = t; };
+  const valor = Math.round((Number(String($('#s-valor').value).replace(',', '.')) || 0) * 100) / 100;
+  const nome = $('#s-nome').value.trim();
+  const tipo = $('#s-tipo').value;
+  const chave = $('#s-chave').value.trim();
+  erro('');
+  if (nome.split(/\s+/).filter(Boolean).length < 2) return erro('Digite seu nome completo (nome e sobrenome).');
+  if (!valor || valor < SAQUE_MIN_REAL) return erro('O valor mínimo para sacar é R$ ' + reais(SAQUE_MIN_REAL) + '.');
+  if (!tipo) return erro('Escolha o tipo da chave Pix.');
+  if (!chave) return erro('Digite a sua chave Pix.');
+  const erroChave = validaChavePix(tipo, chave);
+  if (erroChave) return erro(erroChave);
+  const pts = Math.round(valor * P_POR_REAL);
+  if (usuario.pontos < pts) return erro('Saldo insuficiente. Você tem R$ ' + reais(usuario.pontos) + '.');
+  sacando = true;
+  let descontou = false;
+  try {
+    const tf = await db.ref('usuarios/' + usuario.id + '/tarefasFeitas').once('value');
+    const feitas = tf.numChildren();
+    if (feitas < 2) { sacando = false; return erro('Para sacar, você precisa ter pelo menos 2 tarefas aprovadas. Você tem ' + feitas + '.'); }
+    if (!confirm('Sacar R$ ' + reais(valor) + ' na chave ' + tipo + ' ' + chave + '?')) { sacando = false; return; }
+    const tr = await db.ref('usuarios/' + usuario.id + '/pontos').transaction(v => { const s = Number(v) || 0; if (s < pts) return; return s - pts; });
+    if (!tr.committed) { sacando = false; return erro('Saldo insuficiente. Atualize a tela e tente de novo.'); }
+    descontou = true;
+    await db.ref('saques').push({ uid: usuario.id, nome: nome, valor: valor, tipoChave: tipo, chavePix: chave, status: 'pendente', data: firebase.database.ServerValue.TIMESTAMP });
+    descontou = false;
+    try { await db.ref('feedSaques').push({ nome: nome.substring(0, 3) + '***', valor: valor, tipo: 'pedido', data: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
+    try { localStorage.setItem('dadosSaque_' + usuario.id, JSON.stringify({ nome: nome, tipoChave: tipo, chavePix: chave })); } catch (e) {}
+    usuario.pontos -= pts;
+    alert('Saque solicitado! Ele será analisado e pago no Pix.');
+    telaSaque();
+  } catch (e) {
+    if (descontou) { try { await db.ref('usuarios/' + usuario.id + '/pontos').transaction(v => (Number(v) || 0) + pts); } catch (_) {} }
+    erro('Não deu para solicitar o saque. Tente de novo.');
+  } finally { sacando = false; }
+}
+
+// ---------- Extrato ----------
+async function telaExtrato() {
+  const [pSnap, sSnap, gSnap] = await Promise.all([
+    db.ref('provas').orderByChild('uid').equalTo(usuario.id).once('value'),
+    db.ref('saques').orderByChild('uid').equalTo(usuario.id).once('value'),
+    db.ref('usuarios/' + usuario.id + '/ganhos').once('value')
+  ]);
+  const ganhos = [];
+  pSnap.forEach(p => { const v = p.val() || {}; if (v.status === 'aprovado') ganhos.push({ titulo: v.tarefaNome || 'Tarefa', pts: Number(v.pontos) || 0, data: v.data }); });
+  gSnap.forEach(g => { const v = g.val() || {}; ganhos.push({ titulo: v.rotulo || 'Ganho', pts: Number(v.pts) || 0, data: v.data }); });
+  const saques = []; sSnap.forEach(s => { saques.push(s.val() || {}); });
+  ganhos.sort((x, y) => (Number(y.data) || 0) - (Number(x.data) || 0));
+  const totalGanhos = ganhos.reduce((s, g) => s + g.pts, 0);
+  saques.sort((x, y) => (Number(y.data) || 0) - (Number(x.data) || 0));
+  const quando = (ts) => new Date(Number(ts) || 0).toLocaleString('pt-BR');
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Extrato</h1>
+    <div class="card"><div class="rot">Saldo atual</div><div class="valor">R$ ${reais(usuario.pontos)}</div></div>
+    <div class="total">Total ganho: <b>R$ ${reais(totalGanhos)}</b></div>
+    <h2 style="font-size:18px;margin:14px 0 10px">Ganhos</h2>
+    ${ganhos.length ? ganhos.map(g => `<div class="card pedido"><div><h3>${esc(g.titulo)}</h3><p>${quando(g.data)}</p></div><div style="font-weight:800;color:#22C55E">+${g.pts}</div></div>`).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhum ganho ainda.</p></div>'}
+    <h2 style="font-size:18px;margin:14px 0 10px">Saques</h2>
+    ${saques.length ? saques.map(s => `<div class="card pedido"><div><h3>R$ ${reais((Number(s.valor)||0)*P_POR_REAL)}</h3><p>${quando(s.data)}</p></div><span class="st ${s.status==='pago'?'pago':s.status==='rejeitado'?'rej':'rev'}">${s.status==='pago'?'Pago':s.status==='rejeitado'?'Rejeitado':'Pendente'}</span></div>`).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhum saque ainda.</p></div>'}`;
+}
+
+// ---------- Perfil ----------
+async function telaPerfil() {
+  const pSnap = await db.ref('provas').orderByChild('uid').equalTo(usuario.id).once('value');
+  let aprovadas = 0; pSnap.forEach(p => { if ((p.val() || {}).status === 'aprovado') aprovadas++; });
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Perfil</h1>
+    <div class="card">
+      <div class="rot">Nome</div><div style="font-weight:700;margin-bottom:12px">${esc(usuario.nome)}</div>
+      <div class="rot">E-mail ou telefone</div><div style="font-weight:700;margin-bottom:12px">${esc(usuario.contato)}</div>
+      <div class="rot">Saldo</div><div style="font-weight:700;margin-bottom:12px">R$ ${reais(usuario.pontos)}</div>
+      <div class="rot">Tarefas aprovadas</div><div style="font-weight:700">${aprovadas}</div>
+    </div>
+    <div class="card login">
+      <div class="rot" style="margin-bottom:8px">Alterar senha</div>
+      <input id="sn-atual" type="password" placeholder="Senha atual" autocomplete="current-password">
+      <input id="sn-nova" type="password" placeholder="Nova senha (mínimo 6 caracteres)" autocomplete="new-password">
+      <input id="sn-conf" type="password" placeholder="Repita a nova senha" autocomplete="new-password">
+      <button class="btn sec" id="btnSenha" style="width:100%">Alterar senha</button>
+    </div>
+    <div class="card">
+      <div class="rot">Versão instalada: ${APP_VERSAO}</div>
+      <div id="resAtual" class="sub" style="margin:8px 0 12px">Toque para verificar se existe uma versão nova.</div>
+      <button class="btn sec" id="btnVerificar" style="width:100%">Verificar atualizações disponíveis</button>
+    </div>
+    ${ehAdmin() ? '<button class="btn" id="btnAdmin" style="width:100%;margin-bottom:10px">Painel do admin</button>' : ''}
+    <button class="btn sec" id="btnSair" style="width:100%">Sair da conta</button>
+    <p class="sub" style="text-align:center;margin-top:18px;font-size:12px">Ganha Mais · versão ${APP_VERSAO}</p>`;
+  $('#btnSair').onclick = () => { try { localStorage.removeItem('gm_login'); } catch (e) {} usuario = null; telaEntrar(); };
+  $('#btnVerificar').onclick = verificarAtualizacao;
+  $('#btnSenha').onclick = alterarSenha;
+  if ($('#btnAdmin')) $('#btnAdmin').onclick = () => { adminAba = 'provas'; telaAdmin(); };
+}
+
+
+async function alterarSenha() {
+  const atual = $('#sn-atual').value, nova = $('#sn-nova').value, conf = $('#sn-conf').value;
+  if (!atual || !nova) { alert('Preencha a senha atual e a nova senha.'); return; }
+  if (nova.length < 6) { alert('A nova senha precisa ter pelo menos 6 caracteres.'); return; }
+  if (nova !== conf) { alert('As duas senhas novas não são iguais.'); return; }
+  try {
+    const d = (await db.ref('usuarios/' + usuario.id).once('value')).val() || {};
+    if (String(d.senha || '') !== atual) { alert('A senha atual está errada.'); return; }
+    await db.ref('usuarios/' + usuario.id + '/senha').set(nova);
+    alert('Senha alterada com sucesso.');
+    telaPerfil();
+  } catch (e) { alert('Não deu para alterar a senha. Tente de novo.'); }
+}
+
+async function verificarAtualizacao() {
+  const res = $('#resAtual');
+  res.textContent = 'Verificando...';
+  try {
+    const r = await fetch('versao.json?t=' + Date.now(), { cache: 'no-store' });
+    const v = await r.json();
+    const nova = String(v.versao || '');
+    if (nova && comparaVersao(nova, APP_VERSAO) > 0) {
+      res.innerHTML = 'Atualização disponível: versão <b>' + esc(nova) + '</b>.';
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.style.cssText = 'width:100%;margin-top:4px';
+      b.textContent = 'Atualizar agora';
+      b.onclick = atualizarAgora;
+      res.appendChild(b);
+    } else {
+      res.textContent = 'Você já está na versão mais recente (' + APP_VERSAO + ').';
+    }
+  } catch (e) { res.textContent = 'Não deu para verificar. Confira a internet e tente de novo.'; }
+}
+
+function comparaVersao(a, b) {
+  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x - y;
+  }
+  return 0;
+}
+
+async function atualizarAgora() {
+  try {
+    if ('serviceWorker' in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); rs.forEach(r => r.unregister()); }
+    if (window.caches) { const ks = await caches.keys(); ks.forEach(k => caches.delete(k)); }
+  } catch (e) {}
+  location.reload();
+}
+// ---------- Convidar ----------
+async function listaAmigos() {
+  try {
+    const snap = await db.ref('usuarios').orderByChild('convidou').equalTo(usuario.id).once('value');
+    const amigos = []; snap.forEach(u => amigos.push(u.val() || {}));
+    amigos.sort((x, y) => (Number(y.dataCadastro) || 0) - (Number(x.dataCadastro) || 0));
+    const mascara = (nome) => { const p = String(nome || '').trim().split(/\s+/); return p[0] ? p[0] + (p[1] ? ' ' + p[1].charAt(0) + '.' : '') : 'Amigo'; };
+    $('#app').insertAdjacentHTML('beforeend', `
+      <h2 style="font-size:18px;margin:18px 0 10px">Meus amigos</h2>
+      ${amigos.length ? amigos.map(a => `<div class="card pedido"><div><h3>${esc(mascara(a.nome))}</h3><p>${new Date(Number(a.dataCadastro) || 0).toLocaleDateString('pt-BR')}</p></div><span class="st ${a.ativoContado ? 'pago' : 'rev'}">${a.ativoContado ? 'Ativo' : 'Ainda não ativo'}</span></div>`).join('') : '<div class="card"><p class="sub" style="margin:0">Você ainda não convidou ninguém.</p></div>'}`);
+  } catch (e) {}
+}
+
+async function garantirCodigo() {
+  if (usuario.codigo) return usuario.codigo;
+  const salvo = (await db.ref('usuarios/' + usuario.id + '/codigoConvite').once('value')).val();
+  if (salvo) { usuario.codigo = salvo; return salvo; }
+  const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  let c = '';
+  for (let t = 0; t < 12; t++) {
+    c = '';
+    for (let i = 0; i < 6; i++) c += letras[Math.floor(Math.random() * letras.length)];
+    const s = await db.ref('refConvites/' + c).once('value');
+    if (!s.exists()) break;
+  }
+  await db.ref('refConvites/' + c).set(usuario.id);
+  await db.ref('usuarios/' + usuario.id + '/codigoConvite').set(c);
+  usuario.codigo = c;
+  return c;
+}
+
+async function telaConvidar() {
+  const codigo = await garantirCodigo();
+  const link = location.origin + location.pathname + '?ref=' + codigo;
+  const d = (await db.ref('usuarios/' + usuario.id).once('value')).val() || {};
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Convidar amigos</h1>
+    <p class="sub">Convide e ganhe R$ 1,00 por cada amigo ativo. Ele precisa fazer 2 tarefas aprovadas para contar.</p>
+    <div class="card">
+      <div class="rot">Seu código</div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:4px;margin:6px 0 14px">${esc(codigo)}</div>
+      <button class="btn" id="btnCopiar" style="width:100%">Copiar link de convite</button>
+      <button class="btn sec" id="btnCompartilhar" style="width:100%;margin-top:10px">Compartilhar</button>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="mini">${Number(d.convidados) || 0}</div><div class="mini-l">Amigos convidados</div></div>
+      <div class="card"><div class="mini">${Number(d.ativos) || 0}</div><div class="mini-l">Amigos ativos</div></div>
+    </div>`;
+  listaAmigos();
+  $('#btnCopiar').onclick = async () => {
+    try { await navigator.clipboard.writeText(link); alert('Link copiado!'); } catch (e) { prompt('Copie o link:', link); }
+  };
+  $('#btnCompartilhar').onclick = async () => {
+    if (navigator.share) { try { await navigator.share({ title: 'Ganha Mais', text: 'Faça tarefas e ganhe pontos no Ganha Mais!', url: link }); } catch (e) {} }
+    else { prompt('Copie o link:', link); }
+  };
+}
+
+// ---------- Aviso (banner grande) ----------
+async function mostrarAviso() {
+  try {
+    const b = (await db.ref('avisoBanner').once('value')).val();
+    if (!b || !b.ativo || !b.tipo || b.tipo === 'nenhum') return;
+    const chave = String(b.criadoEm || b.tipo);
+    if (localStorage.getItem('bannerVisto') === chave) return;
+    localStorage.setItem('bannerVisto', chave);
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100060;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px';
+    const txt = ({ grupo: 'Entrar no grupo', convite: 'Convidar amigos', tarefa: 'Ver tarefas', mensagem: 'Fechar' })[b.tipo] || 'Fechar';
+    ov.innerHTML = `<div class="card" style="max-width:340px;width:100%;text-align:center;margin:0">
+      <h2 style="margin:0 0 10px;font-size:22px">${esc(b.titulo || 'Aviso')}</h2>
+      <p class="sub" style="margin:0 0 16px">${esc(b.texto || '')}</p>
+      <button class="btn" id="avisoOk" style="width:100%">${esc(txt)}</button>
+      <button class="btn sec" id="avisoFechar" style="width:100%;margin-top:10px">Fechar</button></div>`;
+    document.body.appendChild(ov);
+    const fechar = () => ov.remove();
+    $('#avisoFechar', ov).onclick = fechar;
+    $('#avisoOk', ov).onclick = () => {
+      fechar();
+      if (b.tipo === 'grupo' && b.link) window.open(b.link, '_blank');
+      else if (b.tipo === 'convite') mostrar('convidar');
+      else if (b.tipo === 'tarefa') mostrar('tarefas');
+    };
+  } catch (e) {}
+}
+
+
+// ---------- Painel do admin ----------
+const ADMIN_EMAIL = 'victormarinhovv@gmail.com';
+let adminAba = 'provas';
+const ehAdmin = () => usuario && String(usuario.contato || '').toLowerCase() === ADMIN_EMAIL;
+
+async function telaAdmin() {
+  if (!ehAdmin()) { telaSimples('Admin', 'Acesso restrito.'); return; }
+  const abas = [['provas','Provas'],['saques','Saques'],['tarefas','Tarefas'],['avisos','Avisos'],['usuarios','Usuários']]
+    .map(([k,n]) => `<button class="aba ${adminAba===k?'on':''}" data-admaba="${k}">${n}</button>`).join('');
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Admin</h1>
+    <div class="abas">${abas}</div>
+    <div id="admCorpo"><p class="sub">Carregando...</p></div>`;
+  if (adminAba === 'provas') return admProvas();
+  if (adminAba === 'saques') return admSaques();
+  if (adminAba === 'avisos') return admAvisos();
+  if (adminAba === 'usuarios') return admUsuarios();
+  return admTarefas();
+}
+
+async function admProvas() {
+  const snap = await db.ref('provas').orderByChild('status').equalTo('pendente').once('value');
+  const itens = []; snap.forEach(p => itens.push({ key: p.key, ...(p.val() || {}) }));
+  itens.sort((x, y) => (Number(x.data) || 0) - (Number(y.data) || 0));
+  const descs = await Promise.all(itens.map(p => db.ref('tarefas/' + p.tarefaId + '/descricao').once('value').then(s => s.val() || '')));
+  $('#admCorpo').innerHTML = itens.length ? itens.map((p, i) => `
+    <div class="card">
+      <div class="rot">${esc(p.nome || '')} · ${new Date(Number(p.data)||0).toLocaleString('pt-BR')}</div>
+      <h3 style="margin:4px 0 8px">${esc(p.tarefaNome || 'Tarefa')} · +${Number(p.pontos)||0}</h3>
+      <p class="sub" style="margin:0 0 10px">${esc(descs[i] || '')}</p>
+      ${p.urlFoto ? `<a href="${esc(p.urlFoto)}" target="_blank"><img src="${esc(p.urlFoto)}" style="max-width:100%;border-radius:12px;margin-bottom:10px"></a>` : ''}
+      <div style="display:flex;gap:10px">
+        <button class="btn" data-prova="aprovar" data-id="${esc(p.key)}" style="flex:1">Aprovar</button>
+        <button class="btn sec" data-prova="recusar" data-id="${esc(p.key)}" style="flex:1">Recusar</button>
+      </div>
+    </div>`).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhum print para revisar.</p></div>';
+  $('#admCorpo').insertAdjacentHTML('afterbegin', `<input id="prov-busca" placeholder="Buscar por nome" oninput="admProvasBuscar(this.value)" style="width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:12px">`);
+}
+
+function admProvasBuscar(q) {
+  const termo = q.trim().toLowerCase();
+  document.querySelectorAll('#admCorpo > .card').forEach(c => {
+    c.style.display = !termo || c.textContent.toLowerCase().includes(termo) ? '' : 'none';
+  });
+}
+
+async function admProvaDecidir(id, decisao) {
+  try {
+    const pr = (await db.ref('provas/' + id).once('value')).val();
+    if (!pr || pr.status !== 'pendente') { alert('Esse print já foi revisado.'); return admProvas(); }
+    if (decisao === 'aprovar') {
+      await db.ref('provas/' + id).update({ status: 'aprovado', decididoEm: firebase.database.ServerValue.TIMESTAMP });
+      await db.ref('usuarios/' + pr.uid + '/pontos').transaction(v => (Number(v) || 0) + (Number(pr.pontos) || 0));
+      await db.ref('usuarios/' + pr.uid + '/tarefasFeitas/' + pr.tarefaId).set(true);
+      // amigo ativo: quando a pessoa chega a 2 tarefas aprovadas, o convidador ganha 1 amigo ativo (uma vez)
+      const ps = await db.ref('provas').orderByChild('uid').equalTo(pr.uid).once('value');
+      let aprov = 0; ps.forEach(x => { if ((x.val() || {}).status === 'aprovado') aprov++; });
+      const quem = (await db.ref('usuarios/' + pr.uid).once('value')).val() || {};
+      if (aprov >= 2 && quem.convidou && !quem.ativoContado) {
+        await db.ref('usuarios/' + quem.convidou + '/ativos').transaction(v => (Number(v) || 0) + 1);
+        await db.ref('usuarios/' + pr.uid + '/ativoContado').set(true);
+      }
+    } else {
+      await db.ref('provas/' + id).update({ status: 'rejeitado', decididoEm: firebase.database.ServerValue.TIMESTAMP });
+      await db.ref('tarefas/' + pr.tarefaId + '/usadas').transaction(v => Math.max(0, (Number(v) || 0) - 1));
+    }
+    admProvas();
+  } catch (e) { alert('Não deu para salvar. Tente de novo.'); }
+}
+
+async function admSaques() {
+  const snap = await db.ref('saques').orderByChild('status').equalTo('pendente').once('value');
+  const itens = []; snap.forEach(s => itens.push({ key: s.key, ...(s.val() || {}) }));
+  itens.sort((x, y) => (Number(x.data) || 0) - (Number(y.data) || 0));
+  $('#admCorpo').innerHTML = itens.length ? itens.map(s => `
+    <div class="card">
+      <div class="rot">${esc(s.nome || '')} · ${new Date(Number(s.data)||0).toLocaleString('pt-BR')}</div>
+      <h3 style="margin:4px 0 6px">R$ ${reais((Number(s.valor)||0)*P_POR_REAL)}</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><p class="sub" style="margin:0;min-width:0;word-break:break-all">${esc(s.tipoChave || '')}: ${esc(s.chavePix || '')}</p><button class="btn sec" data-copiar="${esc(s.chavePix || '')}" style="flex:none">Copiar chave</button></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn" data-saque="pago" data-id="${esc(s.key)}" style="flex:1">Marcar como pago</button>
+        <button class="btn sec" data-saque="rejeitar" data-id="${esc(s.key)}" style="flex:1">Rejeitar</button>
+      </div>
+    </div>`).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhum saque pendente.</p></div>';
+  window.__admSaquesPend = itens;
+  if (itens.length) {
+    const tot = itens.reduce((s, x) => s + (Number(x.valor) || 0), 0);
+    $('#admCorpo').insertAdjacentHTML('afterbegin', `<div class="card" style="margin-bottom:12px"><div class="rot">Pendentes: ${itens.length} saque(s) · total R$ ${reais(tot * P_POR_REAL)}</div><button class="btn sec" data-copialista="1" style="width:100%;margin-top:10px">Copiar lista de pagamentos</button><button class="btn" data-pagartodos="1" style="width:100%;margin-top:10px">Marcar todos como pagos</button></div>`);
+  }
+}
+
+async function admSaqueDecidir(id, decisao) {
+  try {
+    const s = (await db.ref('saques/' + id).once('value')).val();
+    if (!s || s.status !== 'pendente') { alert('Esse saque já foi decidido.'); return admSaques(); }
+    if (decisao === 'pago') {
+      await db.ref('saques/' + id).update({ status: 'pago', decididoEm: firebase.database.ServerValue.TIMESTAMP });
+    } else {
+      await db.ref('saques/' + id).update({ status: 'rejeitado', decididoEm: firebase.database.ServerValue.TIMESTAMP });
+      const pts = Math.round((Number(s.valor) || 0) * P_POR_REAL);
+      await db.ref('usuarios/' + s.uid + '/pontos').transaction(v => (Number(v) || 0) + pts);
+    }
+    admSaques();
+  } catch (e) { alert('Não deu para salvar. Tente de novo.'); }
+}
+
+async function admTarefas() {
+  const snap = await db.ref('tarefas').once('value');
+  const lista = []; snap.forEach(t => lista.push({ key: t.key, ...(t.val() || {}) }));
+  lista.reverse();
+  $('#admCorpo').innerHTML = `
+    <div class="card login">
+      <div class="rot" style="margin-bottom:8px">Nova tarefa</div>
+      <input id="t-titulo" placeholder="Título">
+      <input id="t-desc" placeholder="Descrição">
+      <input id="t-pontos" type="number" placeholder="Pontos">
+      <input id="t-tempo" type="number" placeholder="Tempo para fazer (min, padrão 30)">
+      <input id="t-vagas" type="number" placeholder="Vagas (vazio = sem limite)">
+      <input id="t-selo" placeholder="Selo (opcional)">
+      <select id="t-nivel" style="width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px"><option selected>Fácil</option><option>Médio</option><option>Difícil</option></select>
+      <button class="btn" id="btnNovaTarefa" style="width:100%">Cadastrar tarefa</button>
+    </div>
+    ${lista.map(t => `
+      <div class="card pedido">
+        <div style="min-width:0"><h3>${esc(t.titulo || 'Tarefa')}</h3><p>+${Number(t.pontos)||0} · usadas ${Number(t.usadas)||0}${t.vagas ? ' de ' + Number(t.vagas) : ''}</p></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><button class="btn sec" data-admedit="${esc(t.key)}">Editar</button><button class="btn sec" data-admdel="${esc(t.key)}" style="color:#FF8A8A">Excluir</button><button class="btn ${t.ativa === false ? '' : 'sec'}" data-tarefa="${esc(t.key)}" data-ativa="${t.ativa === false ? '1' : '0'}">${t.ativa === false ? 'Ativar' : 'Tirar do ar'}</button></div>
+      </div>`).join('')}`;
+  $('#btnNovaTarefa').onclick = admNovaTarefa;
+}
+
+async function admNovaTarefa() {
+  const titulo = $('#t-titulo').value.trim();
+  const pontos = Number($('#t-pontos').value) || 0;
+  if (!titulo || pontos <= 0) { alert('Preencha o título e os pontos.'); return; }
+  const vagas = Number($('#t-vagas').value) || 0;
+  await db.ref('tarefas').push({
+    titulo: titulo, descricao: $('#t-desc').value.trim(), pontos: pontos,
+    tempoMin: Number($('#t-tempo').value) || 30, vagas: vagas || null, selo: $('#t-selo').value.trim(),
+    nivel: $('#t-nivel').value, ativa: true, usadas: 0, criadoEm: firebase.database.ServerValue.TIMESTAMP
+  });
+  admTarefas();
+}
+
+
+// ---------- Admin: avisos (banner grande para todos) ----------
+async function admAvisos() {
+  const b = (await db.ref('avisoBanner').once('value')).val() || {};
+  const ativo = !!(b && b.ativo);
+  $('#admCorpo').innerHTML = `
+    <div class="card login">
+      <div class="rot" style="margin-bottom:8px">Situação atual: <b style="color:${ativo ? '#22C55E' : '#8A94A8'}">${ativo ? 'no ar' : 'fora do ar'}</b></div>
+      ${ativo ? `<div style="font-weight:700;margin-bottom:4px">${esc(b.titulo || '')}</div><div class="sub" style="margin:0 0 12px">${esc(b.texto || '')}</div>` : ''}
+      <div class="rot" style="margin:8px 0 6px">Novo aviso</div>
+      <select id="av-tipo" style="width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px">
+        <option value="mensagem">Mensagem (só fechar)</option>
+        <option value="grupo">Entrar no grupo</option>
+        <option value="convite">Ir para Convidar</option>
+        <option value="tarefa">Ir para Tarefas</option>
+      </select>
+      <input id="av-titulo" placeholder="Título do aviso">
+      <input id="av-texto" placeholder="Texto do aviso">
+      <input id="av-link" placeholder="Link (só para o tipo Entrar no grupo)">
+      <button class="btn" data-avaviso="enviar" style="width:100%">Enviar para todos</button>
+      <div class="rot" style="margin:18px 0 6px">Link do grupo do Telegram (cartão no início)</div>
+      <input id="cfg-grupo" placeholder="https://t.me/..." value="${esc((await db.ref('config/linkGrupo').once('value')).val() || '')}">
+      <button class="btn sec" data-avaviso="salvar-grupo" style="width:100%">Salvar link do grupo</button>
+      <label style="display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:#EEF1FB;font-size:14px">
+        <input id="cfg-car" type="checkbox" ${((await db.ref('config/grupoCarrossel').once('value')).val() || {}).ativo !== false ? 'checked' : ''} style="width:18px;height:18px"> Mostrar o slide do grupo no carrossel
+      </label>
+      <button class="btn sec" data-avaviso="salvar-carrossel" style="width:100%">Salvar carrossel</button>
+      ${ativo ? '<button class="btn sec" data-avaviso="retirar" style="width:100%;margin-top:10px">Tirar o aviso do ar</button>' : ''}
+    </div>`;
+}
+
+async function admAvisoAcao(acao) {
+  try {
+    if (acao === 'salvar-carrossel') {
+      await db.ref('config/grupoCarrossel').set({ ativo: $('#cfg-car').checked, link: ($('#cfg-grupo').value || '').trim() || null });
+      alert('Carrossel salvo.');
+      return;
+    }
+    if (acao === 'salvar-grupo') {
+      const l = $('#cfg-grupo').value.trim();
+      if (!/^https?:\/\//.test(l)) { alert('Digite um link que comece com https://'); return; }
+      await db.ref('config/linkGrupo').set(l);
+      alert('Link do grupo salvo.');
+      return;
+    }
+    if (acao === 'retirar') {
+      await db.ref('avisoBanner/ativo').set(false);
+      alert('Aviso retirado do ar.');
+      return admAvisos();
+    }
+    const titulo = $('#av-titulo').value.trim();
+    const texto = $('#av-texto').value.trim();
+    const tipo = $('#av-tipo').value;
+    const link = $('#av-link').value.trim();
+    if (!titulo) { alert('Digite o título do aviso.'); return; }
+    if (tipo === 'grupo' && !link) { alert('Digite o link do grupo.'); return; }
+    await db.ref('avisoBanner').set({ ativo: true, tipo: tipo, titulo: titulo, texto: texto, link: link || null, criadoEm: firebase.database.ServerValue.TIMESTAMP });
+    await db.ref('avisosHistorico').push({ tipo: tipo, titulo: titulo, texto: texto, link: link || null, data: firebase.database.ServerValue.TIMESTAMP });
+    alert('Aviso enviado. Ele aparece para todos ao abrirem o início.');
+    admAvisos();
+  } catch (e) { alert('Não deu para enviar o aviso. Tente de novo.'); }
+}
+
+
+async function admUsuarios() {
+  const snap = await db.ref('usuarios').once('value');
+  const lista = [];
+  snap.forEach(u => { const d = u.val() || {}; lista.push({ key: u.key, nome: d.nome || '', contato: d.contato || '', pontos: Number(d.pontos) || 0, temAndamento: !!d.andamento, bloqueado: !!d.bloqueado }); });
+  lista.sort((x, y) => x.nome.localeCompare(y.nome));
+  window.__admUsuarios = lista;
+  const linha = (u) => `
+    <div class="card pedido">
+      <div style="min-width:0"><h3>${esc(u.nome)}</h3><p>${esc(u.contato)} · R$ ${reais(u.pontos)}</p></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><button class="btn sec" data-admdet="${esc(u.key)}">Detalhes</button><button class="btn" data-admsaldo="${esc(u.key)}" data-nome="${esc(u.nome)}">Ajustar saldo</button>${u.temAndamento ? `<button class="btn sec" data-admliberar="${esc(u.key)}">Liberar tentativas</button>` : ''}</div>
+    </div>`;
+  const [pv, sq] = await Promise.all([
+    db.ref('provas').orderByChild('status').equalTo('pendente').once('value'),
+    db.ref('saques').orderByChild('status').equalTo('pendente').once('value')
+  ]);
+  const saldoTotal = lista.reduce((s, u) => s + u.pontos, 0);
+  $('#admCorpo').innerHTML = `
+    <div class="grid" style="margin-bottom:12px">
+      <div class="card"><div class="mini">${lista.length}</div><div class="mini-l">Usuários cadastrados</div></div>
+      <div class="card"><div class="mini">R$ ${reais(saldoTotal)}</div><div class="mini-l">Saldo total dos usuários</div></div>
+      <div class="card"><div class="mini">${pv.numChildren()}</div><div class="mini-l">Prints pendentes</div></div>
+      <div class="card"><div class="mini">${sq.numChildren()}</div><div class="mini-l">Saques pendentes</div></div>
+    </div>
+    <input id="adm-busca" placeholder="Buscar por nome ou e-mail" style="width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:12px">
+    <div id="adm-lista">${lista.map(linha).join('')}</div>`;
+  window.__admLinha = linha;
+  $('#admCorpo').insertAdjacentHTML('afterbegin', `<div class="abas" style="margin-bottom:12px"><button class="aba on" data-admfiltro="todos">Todos</button><button class="aba" data-admfiltro="bloq">Bloqueados</button><button class="aba" data-admfiltro="saldo">Com saldo</button></div>`);
+  $('#adm-busca').oninput = (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    const filtrada = (window.__admUsuarios || []).filter(u => !q || u.nome.toLowerCase().includes(q) || u.contato.toLowerCase().includes(q));
+    $('#adm-lista').innerHTML = filtrada.map(linha).join('') || '<p class="sub">Ninguém encontrado.</p>';
+  };
+}
+
+
+// ---------- Modal simples ----------
+function abrirModal(html) {
+  fecharModal();
+  const ov = document.createElement('div');
+  ov.id = 'modalGm';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:100070;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto';
+  ov.innerHTML = `<div class="card" style="max-width:380px;width:100%;margin:0;max-height:90vh;overflow:auto">${html}</div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (e) => { if (e.target === ov) fecharModal(); });
+  return ov;
+}
+function fecharModal() { const m = document.getElementById('modalGm'); if (m) m.remove(); }
+
+// ---------- Admin: editar tarefa ----------
+async function admEditarTarefa(id) {
+  const t = (await db.ref('tarefas/' + id).once('value')).val();
+  if (!t) { alert('Tarefa não encontrada.'); return; }
+  const ov = abrirModal(`
+    <div class="rot" style="margin-bottom:8px">Editar tarefa</div>
+    <input id="e-titulo" placeholder="Título" value="${esc(t.titulo || '')}">
+    <input id="e-desc" placeholder="Descrição" value="${esc(t.descricao || '')}">
+    <input id="e-pontos" type="number" placeholder="Pontos" value="${Number(t.pontos) || 0}">
+    <input id="e-tempo" type="number" placeholder="Tempo (min)" value="${Number(t.tempoMin) || 30}">
+    <input id="e-vagas" type="number" placeholder="Vagas (vazio = sem limite)" value="${t.vagas ? Number(t.vagas) : ''}">
+    <input id="e-selo" placeholder="Selo (opcional)" value="${esc(t.selo || '')}">
+    <select id="e-nivel" style="width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px">${['Fácil','Médio','Difícil'].map(o => `<option${(t.nivel || 'Fácil') === o ? ' selected' : ''}>${o}</option>`).join('')}</select>
+    <button class="btn" id="e-salvar" style="width:100%">Salvar alterações</button>
+    <button class="btn sec" id="e-cancelar" style="width:100%;margin-top:10px">Cancelar</button>`);
+  ov.querySelectorAll('input').forEach(i => { i.style.cssText = 'width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px'; });
+  ov.querySelector('#e-cancelar').onclick = fecharModal;
+  ov.querySelector('#e-salvar').onclick = async () => {
+    const titulo = ov.querySelector('#e-titulo').value.trim();
+    const pontos = Number(ov.querySelector('#e-pontos').value) || 0;
+    if (!titulo || pontos <= 0) { alert('Preencha o título e os pontos.'); return; }
+    const vagas = Number(ov.querySelector('#e-vagas').value) || 0;
+    try {
+      await db.ref('tarefas/' + id).update({
+        titulo: titulo, descricao: ov.querySelector('#e-desc').value.trim(), pontos: pontos,
+        tempoMin: Number(ov.querySelector('#e-tempo').value) || 30, vagas: vagas || null,
+        selo: ov.querySelector('#e-selo').value.trim(), nivel: ov.querySelector('#e-nivel').value
+      });
+      fecharModal(); alert('Tarefa atualizada.'); admTarefas();
+    } catch (e) { alert('Não deu para salvar. Tente de novo.'); }
+  };
+}
+
+// ---------- Admin: ajustar saldo de um usuario ----------
+function admAjustarSaldo(uid, nome) {
+  const ov = abrirModal(`
+    <div class="rot" style="margin-bottom:8px">Ajustar saldo de ${esc(nome)}</div>
+    <input id="aj-valor" type="number" step="0.01" placeholder="Valor em R$ (use - para tirar)">
+    <input id="aj-motivo" placeholder="Motivo (aparece no extrato)">
+    <button class="btn" id="aj-salvar" style="width:100%">Aplicar ajuste</button>
+    <button class="btn sec" id="aj-cancelar" style="width:100%;margin-top:10px">Cancelar</button>`);
+  ov.querySelectorAll('input').forEach(i => { i.style.cssText = 'width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px'; });
+  ov.querySelector('#aj-cancelar').onclick = fecharModal;
+  ov.querySelector('#aj-salvar').onclick = async () => {
+    const valor = Math.round((Number(String(ov.querySelector('#aj-valor').value).replace(',', '.')) || 0) * 100) / 100;
+    const motivo = ov.querySelector('#aj-motivo').value.trim() || 'Ajuste do admin';
+    if (!valor) { alert('Digite um valor diferente de zero.'); return; }
+    const pts = Math.round(valor * P_POR_REAL);
+    try {
+      const r = await db.ref('usuarios/' + uid + '/pontos').transaction(v => { const s = (Number(v) || 0) + pts; return s < 0 ? 0 : s; });
+      if (!r.committed) { alert('Não deu para ajustar.'); return; }
+      if (pts > 0) await db.ref('usuarios/' + uid + '/ganhos').push({ tipo: 'ajuste', pts: pts, rotulo: motivo, data: firebase.database.ServerValue.TIMESTAMP });
+      fecharModal(); alert('Ajuste aplicado.'); admUsuarios();
+    } catch (e) { alert('Não deu para ajustar. Tente de novo.'); }
+  };
+}
+
+
+// ---------- Admin: detalhes do usuario ----------
+async function admDetalhes(uid) {
+  const d = (await db.ref('usuarios/' + uid).once('value')).val() || {};
+  const [pSnap, sSnap, gSnap] = await Promise.all([
+    db.ref('provas').orderByChild('uid').equalTo(uid).once('value'),
+    db.ref('saques').orderByChild('uid').equalTo(uid).once('value'),
+    db.ref('usuarios/' + uid + '/ganhos').once('value')
+  ]);
+  let ganhoTarefas = 0, aprovadas = 0;
+  pSnap.forEach(p => { const v = p.val() || {}; if (v.status === 'aprovado') { aprovadas++; ganhoTarefas += Number(v.pontos) || 0; } });
+  let ganhoExtra = 0; gSnap.forEach(g => { ganhoExtra += Number((g.val() || {}).pts) || 0; });
+  let sacado = 0, sacPend = 0;
+  sSnap.forEach(s => { const v = s.val() || {}; if (v.status === 'pago') sacado += Number(v.valor) || 0; if (v.status === 'pendente') sacPend++; });
+  const and = d.andamento || {};
+  const agora = Date.now();
+  const andList = Object.keys(and).map(k => ({ key: k, ...and[k] }));
+  const ov = abrirModal(`
+    <div class="rot">Usuário</div>
+    <div style="font-size:18px;font-weight:800;margin:2px 0 10px">${esc(d.nome || '')}</div>
+    <div class="rot">Saldo atual: <b style="color:#fff">R$ ${reais(d.pontos)}</b> · Total ganho: <b style="color:#22C55E">R$ ${reais(ganhoTarefas + ganhoExtra)}</b></div>
+    <div class="rot" style="margin-top:4px">Tarefas aprovadas: ${aprovadas} · Já sacado: R$ ${reais(sacado * P_POR_REAL)} · Saques pendentes: ${sacPend}</div>
+    <div class="rot" style="margin:14px 0 6px">Tarefas em andamento</div>
+    ${andList.length ? andList.map(a => `<div class="card pedido" style="margin-bottom:8px"><div style="min-width:0"><h3>${esc(a.titulo || 'Tarefa')}</h3><p>${a.fim && agora > a.fim ? 'Expirou' : 'Ativa'} · +${Number(a.pontos) || 0}</p></div><button class="btn sec" data-admliberartask="${esc(uid)}|${esc(a.key)}">Liberar</button></div>`).join('') : '<p class="sub" style="margin:0 0 10px">Nenhuma tarefa em andamento.</p>'}
+    <div class="rot" style="margin:14px 0 6px">Dados da conta</div>
+    <input id="dt-nome" placeholder="Nome" value="${esc(d.nome || '')}">
+    <input id="dt-contato" placeholder="E-mail ou telefone" value="${esc(d.contato || '')}">
+    <button class="btn" id="dt-salvar" style="width:100%">Salvar dados</button>
+    <button class="btn ${d.bloqueado ? '' : 'sec'}" id="dt-bloq" style="width:100%;margin-top:10px">${d.bloqueado ? 'Desbloquear conta' : 'Bloquear conta'}</button>
+    <button class="btn sec" id="dt-fechar" style="width:100%;margin-top:10px">Fechar</button>`);
+  ov.querySelectorAll('input').forEach(i => { i.style.cssText = 'width:100%;background:#0A0E14;border:1px solid #1E2636;border-radius:12px;color:#EEF1FB;padding:12px;font-size:15px;margin-bottom:10px'; });
+  ov.querySelector('#dt-fechar').onclick = fecharModal;
+  ov.querySelector('#dt-bloq').onclick = async () => {
+    const novo = !d.bloqueado;
+    if (!confirm(novo ? 'Bloquear esta conta? A pessoa não consegue mais entrar.' : 'Desbloquear esta conta?')) return;
+    await db.ref('usuarios/' + uid + '/bloqueado').set(novo);
+    fecharModal(); alert(novo ? 'Conta bloqueada.' : 'Conta desbloqueada.'); admDetalhes(uid);
+  };
+  ov.querySelector('#dt-salvar').onclick = async () => {
+    const nome = ov.querySelector('#dt-nome').value.trim();
+    const contato = ov.querySelector('#dt-contato').value.trim().toLowerCase();
+    if (nome.split(/\s+/).filter(Boolean).length < 2) { alert('Digite nome e sobrenome.'); return; }
+    if (!contato) { alert('Digite o e-mail ou telefone.'); return; }
+    try { await db.ref('usuarios/' + uid).update({ nome: nome, contato: contato }); alert('Dados salvos.'); admUsuarios(); }
+    catch (e) { alert('Não deu para salvar.'); }
+  };
+}
+
+
+
+function extratoChips() {
+  const primeiro = Array.from(document.querySelectorAll('#app h2'))[0];
+  if (!primeiro || document.getElementById('extChips')) return;
+  primeiro.insertAdjacentHTML('beforebegin', `<div id="extChips" class="abas" style="margin:12px 0">${['Todos','Ganhos','Saques'].map((n,i) => `<button class="aba ${i===0?'on':''}" data-extf="${n.toLowerCase()}">${n}</button>`).join('')}</div>`);
+}
+function extratoFiltrar(modo) {
+  let sec = null;
+  Array.from(document.querySelectorAll('#app > *')).forEach(el => {
+    if (el.id === 'extChips') return;
+    if (el.tagName === 'H2') { sec = el.textContent.trim().toLowerCase(); }
+    if (sec === null) { el.style.display = ''; return; }
+    el.style.display = (modo === 'todos' || sec === modo) ? '' : 'none';
+  });
+}
+
+
+async function admPagarTodos() {
+  const itens = window.__admSaquesPend || [];
+  if (!itens.length) { alert('Nenhum saque pendente.'); return; }
+  if (!confirm('Marcar os ' + itens.length + ' saques como pagos? Faça os Pix antes de confirmar.')) return;
+  try {
+    for (const s of itens) {
+      await db.ref('saques/' + s.key).update({ status: 'pago', decididoEm: firebase.database.ServerValue.TIMESTAMP });
+    }
+    alert('Saques marcados como pagos.');
+    admSaques();
+  } catch (e) { alert('Alguns saques não foram marcados. Atualize a lista e confira.'); admSaques(); }
+}
+
+// ---------- Filtros e pagamento em lote ----------
+function filtrarNivel(lista) {
+  const f = window.__filtroNivel;
+  if (!f || f === 'Todas') return lista;
+  return lista.filter(t => (t.nivel || 'Fácil') === f);
+}
+
+function admCopiarLista() {
+  const itens = window.__admSaquesPend || [];
+  if (!itens.length) { alert('Nenhum saque pendente.'); return; }
+  const linhas = itens.map(s => `${s.nome || ''} | ${s.tipoChave || ''} | ${s.chavePix || ''} | R$ ${reais((Number(s.valor) || 0) * P_POR_REAL)}`);
+  const texto = linhas.join('\n');
+  navigator.clipboard.writeText(texto).then(() => alert('Lista copiada (' + itens.length + ' pagamentos).')).catch(() => prompt('Copie a lista:', texto));
+}
+
+// ---------- Painel do admin: cliques ----------
+document.addEventListener('click', (e) => {
+  const ab = e.target.closest('[data-admaba]');
+  if (ab) { adminAba = ab.dataset.admaba; return telaAdmin(); }
+  const pv = e.target.closest('[data-prova]');
+  if (pv) return admProvaDecidir(pv.dataset.id, pv.dataset.prova);
+  const sq = e.target.closest('[data-saque]');
+  if (sq) return admSaqueDecidir(sq.dataset.id, sq.dataset.saque);
+  const dl = e.target.closest('[data-admdel]');
+  if (dl) {
+    if (!confirm('Excluir esta tarefa de vez? Ela deixa de aparecer para todos.')) return;
+    return db.ref('tarefas/' + dl.dataset.admdel).remove().then(admTarefas);
+  }
+  const cl = e.target.closest('[data-copialista]');
+  if (cl) return admCopiarLista();
+  const af = e.target.closest('[data-admfiltro]');
+  if (af) {
+    const modo = af.dataset.admfiltro;
+    document.querySelectorAll('[data-admfiltro]').forEach(b => b.classList.toggle('on', b === af));
+    const lista = (window.__admUsuarios || []).filter(u => modo === 'todos' || (modo === 'bloq' ? u.bloqueado : u.pontos > 0));
+    $('#adm-lista').innerHTML = lista.map(window.__admLinha).join('') || '<p class="sub">Ninguém nesse filtro.</p>';
+    return;
+  }
+  const ef = e.target.closest('[data-extf]');
+  if (ef) {
+    document.querySelectorAll('[data-extf]').forEach(b => b.classList.toggle('on', b === ef));
+    return extratoFiltrar(ef.dataset.extf);
+  }
+  if (e.target.closest('[data-pagartodos]')) return admPagarTodos();
+  if (e.target.id === 'prov-busca') return;
+  const nv = e.target.closest('[data-nivel]');
+  if (nv) { window.__filtroNivel = nv.dataset.nivel; return mostrar(tela); }
+  const cp = e.target.closest('[data-copiar]');
+  if (cp) { navigator.clipboard.writeText(cp.dataset.copiar).then(() => alert('Chave copiada.')).catch(() => prompt('Copie a chave:', cp.dataset.copiar)); return; }
+  const ed = e.target.closest('[data-admedit]');
+  if (ed) return admEditarTarefa(ed.dataset.admedit);
+  const sd = e.target.closest('[data-admsaldo]');
+  if (sd) return admAjustarSaldo(sd.dataset.admsaldo, sd.dataset.nome);
+  const dt = e.target.closest('[data-admdet]');
+  if (dt) return admDetalhes(dt.dataset.admdet);
+  const lt = e.target.closest('[data-admliberartask]');
+  if (lt) {
+    const [uid, tid] = lt.dataset.admliberartask.split('|');
+    if (!confirm('Liberar esta tarefa para o usuário tentar de novo?')) return;
+    return db.ref('usuarios/' + uid + '/andamento/' + tid).remove().then(() => admDetalhes(uid));
+  }
+  const lb = e.target.closest('[data-admliberar]');
+  if (lb) {
+    if (!confirm('Liberar as tarefas em andamento deste usuário?')) return;
+    return db.ref('usuarios/' + lb.dataset.admliberar + '/andamento').remove().then(admUsuarios);
+  }
+  const av = e.target.closest('[data-avaviso]');
+  if (av) return admAvisoAcao(av.dataset.avaviso);
+  const tf = e.target.closest('[data-tarefa]');
+  if (tf) return db.ref('tarefas/' + tf.dataset.tarefa + '/ativa').set(tf.dataset.ativa === '1').then(admTarefas);
+});
+
+// ---------- Outras telas (em construção nesta primeira etapa) ----------
+function telaSimples(titulo, texto) {
+  $('#app').innerHTML = `<div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>${esc(titulo)}</h1><div class="card"><p class="sub" style="margin:0">${esc(texto)}</p></div>`;
+}
+
+// ---------- Navegação ----------
+function mostrar(t) {
+  tela = t;
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('ativo', b.dataset.t === t));
+  if (!usuario) return telaEntrar();
+  if (t === 'inicio') return telaInicio();
+  if (t === 'tarefas') return telaTarefas();
+  if (t === 'extrato') { telaExtrato().then(extratoChips); return; }
+  if (t === 'convidar') return telaConvidar();
+  if (t === 'admin') return telaAdmin();
+  if (t === 'checkin') return telaCheckin();
+  if (t === 'avisos') return telaAvisos();
+  if (t === 'saque') return telaSaque();
+  if (t === 'perfil') return telaPerfil();
+}
+
+document.addEventListener('click', (e) => {
+  const ab = e.target.closest('[data-aba]');
+  if (ab) { abaTarefas = ab.dataset.aba; return telaTarefas(); }
+  const ck = e.target.closest('[data-ck]');
+  if (ck) return ck.dataset.ck === 'resgatar' ? resgatarCheckin() : multiplicarCheckin();
+  const pr = e.target.closest('[data-print]');
+  if (pr) return escolherPrint(pr.dataset.print, pr.dataset.titulo, pr.dataset.pontos);
+  const n = e.target.closest('.nav button');
+  if (n) return mostrar(n.dataset.t);
+  const t = e.target.closest('[data-t]');
+  if (t && t.dataset.t) return mostrar(t.dataset.t);
+  const f = e.target.closest('[data-fazer]');
+  if (f) return fazerTarefa(f.dataset.fazer);
+});
+
+
+// ---------- Atualizar a tela ----------
+async function atualizarTela() {
+  try {
+    if (usuario) {
+      const d = (await db.ref('usuarios/' + usuario.id).once('value')).val();
+      if (d) { usuario.nome = d.nome || usuario.nome; usuario.contato = d.contato || usuario.contato; usuario.pontos = Number(d.pontos || 0); }
+    }
+  } catch (e) {}
+  mostrar(tela);
+}
+
+function botaoAtualizarNoTopo() {
+  const topo = document.querySelector('#app .topo');
+  if (!topo) return;
+  const existente = topo.querySelector('.btn-atualizar');
+  if (tela !== 'perfil') { if (existente) existente.remove(); return; }
+  if (existente) return;
+  const b = document.createElement('button');
+  b.className = 'btn-atualizar';
+  b.type = 'button';
+  b.textContent = 'Atualizar';
+  b.onclick = atualizarTela;
+  topo.appendChild(b);
+}
+
+// ---------- Bolinha de suporte ----------
+(function () {
+  const wrap = document.createElement('a');
+  wrap.href = 'https://t.me/ganhamaisoficial12';
+  wrap.target = '_blank';
+  wrap.setAttribute('aria-label', 'Ajuda');
+  wrap.style.cssText = 'position:fixed;right:8px;bottom:90px;display:flex;align-items:center;gap:6px;text-decoration:none;z-index:50';
+  wrap.innerHTML =
+    '<span style="width:44px;height:44px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.35);flex:none;order:1">' +
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06210F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19c0 1.5-2 2-5 2"/></svg></span>' +
+    '<span id="ajudaRot" style="order:2;background:#111827;color:#EEF1FB;border:1px solid #1E2636;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;padding:8px 12px;max-width:90px;transition:opacity .2s,max-width .25s,padding .25s">Ajuda?</span>';
+  document.body.appendChild(wrap);
+  const rot = wrap.querySelector('#ajudaRot');
+  const mostra = () => { rot.style.opacity = '1'; rot.style.maxWidth = '90px'; rot.style.padding = '8px 12px'; rot.style.border = '1px solid #1E2636'; };
+  const esconde = () => { rot.style.opacity = '0'; rot.style.maxWidth = '0'; rot.style.padding = '0'; rot.style.border = '0'; };
+  let ultimo = window.scrollY, tm = null;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > ultimo + 4) esconde(); else if (y < ultimo - 4) mostra();
+    ultimo = y;
+    clearTimeout(tm);
+    tm = setTimeout(mostra, 900);
+  }, { passive: true });
+})();
+
+
+// ---------- Avisos (sininho) ----------
+async function telaAvisos() {
+  const snap = await db.ref('avisosHistorico').orderByChild('data').limitToLast(30).once('value');
+  const itens = []; snap.forEach(a => itens.push({ key: a.key, ...(a.val() || {}) }));
+  itens.sort((x, y) => (Number(y.data) || 0) - (Number(x.data) || 0));
+  if (itens.length) { try { localStorage.setItem('avisosVistos', String(Math.max(...itens.map(a => Number(a.data) || 0)))); } catch (e) {} }
+  $('#app').innerHTML = `
+    <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
+    <h1>Avisos</h1>
+    <p class="sub">Comunicados enviados para todos os usuários.</p>
+    ${itens.length ? itens.map(a => `
+      <div class="card" style="margin-bottom:10px">
+        <div class="rot">${new Date(Number(a.data) || 0).toLocaleString('pt-BR')}</div>
+        <div style="font-size:17px;font-weight:800;margin:4px 0 6px">${esc(a.titulo || 'Aviso')}</div>
+        ${a.texto ? `<div class="sub" style="margin:0">${esc(a.texto)}</div>` : ''}
+      </div>`).join('') : '<div class="card"><p class="sub" style="margin:0">Nenhum aviso ainda.</p></div>'}`;
+}
+
+// ---------- Carrossel do início ----------
+let carTimer = null;
+let carIdx = 0;
+
+function carrosselHTML(slides) {
+  carIdx = 0;
+  return `<div class="car" id="car">
+    <div class="car-track" id="carTrack">${slides.map((s, i) => `
+      <div class="car-slide ${i === 0 ? 'on' : ''}" data-i="${i}">
+        <div class="rot">Destaque</div>
+        <div style="font-size:19px;font-weight:800;margin:6px 0 4px">${esc(s.titulo)}</div>
+        <div class="sub" style="margin:0 0 12px">${esc(s.texto)}</div>
+        <button class="btn" data-carago="${i}" style="padding:9px 16px">${esc(s.acao)}</button>
+      </div>`).join('')}
+    </div>
+    <div class="car-dots">${slides.map((_, i) => `<span class="car-dot ${i === 0 ? 'on' : ''}" data-cari="${i}"></span>`).join('')}</div>
+  </div>`;
+}
+
+function carrosselIr(i, slides) {
+  const total = document.querySelectorAll('.car-slide').length;
+  if (!total) return;
+  carIdx = (i + total) % total;
+  document.querySelectorAll('.car-slide').forEach((el, k) => el.classList.toggle('on', k === carIdx));
+  document.querySelectorAll('.car-dot').forEach((el, k) => el.classList.toggle('on', k === carIdx));
+}
+
+function carrosselIniciar(slides) {
+  if (carTimer) clearInterval(carTimer);
+  carTimer = setInterval(() => { if (!document.getElementById('car')) return; carrosselIr(carIdx + 1, slides); }, 5000);
+}
+
+document.addEventListener('click', (e) => {
+  const dot = e.target.closest('[data-cari]');
+  if (dot) { carrosselIr(Number(dot.dataset.cari)); return; }
+  const go = e.target.closest('[data-carago]');
+  if (go) {
+    const slides = window.__slidesCar || [];
+    const s = slides[Number(go.dataset.carago)];
+    if (!s) return;
+    if (s.link) window.open(s.link, '_blank');
+    else mostrar(s.data);
+  }
+});
+
+
+function carrosselSwipe() {
+  const el = document.getElementById('car');
+  if (!el) return;
+  let x0 = null, moveu = false;
+  const ini = (x) => { x0 = x; moveu = false; };
+  const fim = (x) => {
+    if (x0 === null) return;
+    const dx = x - x0;
+    if (Math.abs(dx) > 40) { carrosselIr(carIdx + (dx < 0 ? 1 : -1)); moveu = true; }
+    x0 = null;
+  };
+  el.addEventListener('touchstart', (e) => ini(e.touches[0].clientX), { passive: true });
+  el.addEventListener('touchend', (e) => fim(e.changedTouches[0].clientX), { passive: true });
+  el.addEventListener('mousedown', (e) => ini(e.clientX));
+  el.addEventListener('mouseup', (e) => fim(e.clientX));
+  el.addEventListener('mouseleave', () => { x0 = null; });
+  el.addEventListener('click', (e) => { if (moveu) { e.stopPropagation(); e.preventDefault(); moveu = false; } }, true);
+}
+
+// ---------- Início do app ----------
+async function iniciar() {
+  try {
+    if (!usuario) {
+      const salvo = JSON.parse(localStorage.getItem('gm_login') || 'null');
+      if (salvo && salvo.id) {
+        const s = (await db.ref('usuarios/' + salvo.id).once('value')).val();
+        if (s && s.bloqueado) { try { localStorage.removeItem('gm_login'); } catch (e) {} usuario = null; }
+        else if (s) usuario = { id: salvo.id, nome: s.nome || 'Usuário', contato: s.contato, pontos: Number(s.pontos || 0) };
+      }
+    }
+  } catch (e) {}
+  mostrar(tela);
+}
+iniciar();
+
+</script>
+</body>
+</html>
