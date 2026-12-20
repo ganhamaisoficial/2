@@ -124,7 +124,7 @@ firebase.initializeApp({
 });
 const db = firebase.database();
 const P_POR_REAL = 1000;
-const APP_VERSAO = '5.29';
+const APP_VERSAO = '5.30';
  // 1.000 pontos = R$ 1,00
 
 let usuario = null;   // { id, nome, contato, pontos }
@@ -745,7 +745,7 @@ async function telaPerfil() {
   $('#btnSair').onclick = () => { try { localStorage.removeItem('gm_login'); } catch (e) {} usuario = null; telaEntrar(); };
   $('#btnVerificar').onclick = verificarAtualizacao;
   if ($('#btnCopiarCod')) $('#btnCopiarCod').onclick = () => {
-    const link = location.origin + location.pathname + '?ref=' + codigoConv;
+    const link = 'https://ganhamaisoficial.github.io/?ref=' + codigoConv;
     navigator.clipboard.writeText(link).then(() => alert('Link copiado!')).catch(() => prompt('Copie o link:', link));
   };
   $('#btnSenha').onclick = alterarSenha;
@@ -771,16 +771,16 @@ async function verificarAtualizacao() {
   const res = $('#resAtual');
   res.textContent = 'Verificando...';
   try {
-    const r = await fetch('versao.json?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('https://ganhamaisoficial.github.io/versao.json?t=' + Date.now(), { cache: 'no-store' });
     const v = await r.json();
     const nova = String(v.versao || '');
-    if (nova && comparaVersao(nova, APP_VERSAO) > 0) {
-      res.innerHTML = 'Atualização disponível: versão <b>' + esc(nova) + '</b>.';
+    if (Number(v.apk_atual) > 14) {
+      res.innerHTML = 'Tem uma nova versão do aplicativo.';
       const b = document.createElement('button');
       b.className = 'btn';
       b.style.cssText = 'width:100%;margin-top:4px';
-      b.textContent = 'Atualizar agora';
-      b.onclick = atualizarAgora;
+      b.textContent = 'Baixar agora';
+      b.onclick = function () { window.open(v.apk_link || '#', '_blank'); };
       res.appendChild(b);
     } else {
       res.textContent = 'Você já está na versão mais recente (' + APP_VERSAO + ').';
@@ -837,7 +837,7 @@ async function garantirCodigo() {
 
 async function telaConvidar() {
   const codigo = await garantirCodigo();
-  const link = location.origin + location.pathname + '?ref=' + codigo;
+  const link = 'https://ganhamaisoficial.github.io/?ref=' + codigo;
   const d = (await db.ref('usuarios/' + usuario.id).once('value')).val() || {};
   $('#app').innerHTML = `
     <div class="topo"><div class="marca"><div class="logo">G+</div>Ganha Mais</div></div>
@@ -1642,7 +1642,7 @@ async function iniciar() {
 // ---------- Aviso automatico de atualizacao ----------
 (function () {
   var apk = new URLSearchParams(location.search).get('apk');
-  try { if (apk) localStorage.setItem('apkVer', apk); } catch (e) {}
+  try { localStorage.setItem('apkVer', '14'); } catch (e) {}
 
   function popup(titulo, texto, botaoTxt, acao, link) {
     if (document.getElementById('popupUpd')) return;
@@ -1673,9 +1673,9 @@ async function iniciar() {
 
   async function verificar() {
     try {
-      var r = await fetch('versao.json?t=' + Date.now(), { cache: 'no-store' });
+      var r = await fetch('https://ganhamaisoficial.github.io/versao.json?t=' + Date.now(), { cache: 'no-store' });
       var v = await r.json();
-      if (v.versao && comparaVersao(String(v.versao), APP_VERSAO) > 0) {
+      if (false) {
         popup('Nova versão disponível!', 'A versão ' + v.versao + ' já está no ar. Toque para atualizar agora.', 'Atualizar agora', recarregarNovo, null);
         return;
       }
