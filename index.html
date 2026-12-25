@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ganha Mais: baixe o aplicativo para Android</title>
+<meta name="description" content="Faça tarefas simples no celular, envie o print e receba pontos que viram dinheiro no Pix. Baixe aqui o Ganha Mais para Android e veja como instalar.">
+<meta name="theme-color" content="#0A1226">
+<meta property="og:title" content="Ganha Mais: baixe o aplicativo para Android">
+<meta property="og:description" content="Faça a tarefa. Envie o print. Receba no Pix. Aqui você baixa o aplicativo e vê como instalar.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23E9B949'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%230A1226'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-weight='800' font-size='23' fill='%23E9B949'%3EG+%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--f1:#0A1226;--f2:#101A33;--f3:#18243F;--linha:#2A385C;--tx:#F3F5FA;--sua:#AAB5CE;--ouro:#E9B949;--verde:#3DD6A3;--lado:20px;--topo:64px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 16px);-webkit-text-size-adjust:100%}
+body{background:var(--f1);color:var(--tx);font:500 16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:44px;line-height:1.04;letter-spacing:-.03em}
+h2{font-size:28px}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+:focus-visible{outline:3px solid var(--tx);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.larg{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--lado)}
+section{padding:64px 0}
+.sua{color:var(--sua)}
+.pular{position:absolute;left:12px;top:-60px;background:var(--tx);color:var(--f1);padding:12px 16px;z-index:20;font-weight:700}
+.pular:focus{top:8px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:10;background:var(--f1);border-bottom:1px solid var(--linha);padding-top:env(safe-area-inset-top)}
+.topo .larg{height:var(--topo);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;min-height:44px}
+.marca svg{width:34px;height:34px;display:block}
+.fino{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #6B7A9F;border-radius:10px;background:none;color:var(--tx);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .12s,border-color .2s}
+.fino:hover{border-color:var(--tx)}
+.fino:active,.baixar:active{transform:translateY(2px)}
+
+/* primeira tela */
+.hero{padding:40px 0 0;overflow:hidden}
+.hero .apoio{font-size:16px;margin:20px 0 28px;color:var(--sua);max-width:30em}
+.acao{max-width:440px;scroll-margin-top:calc(var(--topo) + 24px)}
+.baixar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border:0;border-radius:14px;background:linear-gradient(#4FE0B0,#3DD6A3);color:#06231A;font-family:inherit;font-weight:800;font-size:16px;line-height:1.25;text-decoration:none;cursor:pointer;transition:transform .12s}
+.baixar.parado{background:var(--f3);color:var(--sua);cursor:default;transform:none}
+.meta{margin-top:12px;font-size:14px;color:var(--sua)}
+.aviso{margin-top:16px;padding:14px 16px;background:var(--f2);border-left:3px solid var(--tx);font-size:16px}
+.aviso .fino{margin-top:12px}
+.convite{margin-top:20px;padding-top:16px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.convite b{font-size:20px;letter-spacing:.06em;display:block}
+.endereco{width:100%;margin-top:12px;padding:12px;font-family:inherit;font-size:14px;line-height:1.4;background:var(--f1);color:var(--tx);border:1px solid #6B7A9F;border-radius:6px}
+
+/* desenho do celular */
+.cel{margin:48px auto 0;width:min(300px,100%)}
+.cel figcaption{font-size:12px;color:var(--sua);text-align:center;padding:12px 0 20px}
+.corpo{border:2px solid #56658C;border-bottom:0;border-radius:38px 38px 0 0;padding:10px 10px 0;background:var(--f1)}
+.vidro{border-radius:28px 28px 0 0;background:var(--f2);padding:14px 14px 0;border:1px solid var(--linha);border-bottom:0;font-size:12px;line-height:1.4}
+.barra{width:64px;height:5px;border-radius:9px;background:#56658C;margin:0 auto 14px}
+.v-topo{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px}
+.v-topo span{display:flex;align-items:center;gap:8px}
+.v-topo svg.logo{width:24px;height:24px}
+.v-topo svg.i{width:20px;height:20px;color:var(--sua)}
+.v-saldo{margin:16px 0 14px;padding:16px;background:var(--f3);border:1px solid var(--linha);border-radius:14px}
+.v-saldo b{display:flex;align-items:center;gap:8px;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.v-saldo b svg{width:26px;height:26px}
+.v-saldo em{font-style:normal;color:var(--ouro);font-weight:700;font-size:14px}
+.v-t{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--linha)}
+.v-t i{width:36px;height:36px;border-radius:10px;background:var(--f3);display:grid;place-items:center;color:var(--sua)}
+.v-t i svg.i{width:20px;height:20px}
+.v-t strong{display:block;font-weight:700;color:var(--tx)}
+.v-t u{text-decoration:none;font-weight:700;border:1px solid #56658C;border-radius:8px;padding:5px 9px}
+.v-nav{display:flex;justify-content:space-around;border-top:1px solid var(--linha);margin:0 -14px;padding:12px 0 14px;color:#7C89AA}
+.v-nav svg:first-child{color:var(--tx)}
+
+/* como funciona */
+.passos{list-style:none;padding:0;margin-top:32px}
+.passos li{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;padding:28px 0;border-top:1px solid var(--linha)}
+.passos li>span{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.04em;color:#7C89AA;grid-row:span 2}
+.passos p{color:var(--sua)}
+
+/* regras */
+.regras{background:var(--f2);border-block:1px solid var(--linha)}
+.troca{margin:28px 0 36px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.troca span{display:block;font-size:28px}
+.troca strong{display:block;font-size:64px;font-weight:800;color:var(--ouro);white-space:nowrap}
+dl div{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;padding:16px 0;border-top:1px solid var(--linha)}
+dl div:last-child{border-bottom:1px solid var(--linha)}
+dt{color:var(--sua)}
+dd{font-weight:700}
+.regras small{display:block;font-size:14px;color:var(--sua);margin-top:20px}
+
+/* instalar */
+.cab p{margin-top:16px}
+.lista{list-style:none;padding:0;margin-top:32px;display:grid;gap:16px}
+.lista li{border:1px solid var(--linha);border-radius:12px;background:var(--f2);overflow:hidden;display:flex;flex-direction:column}
+.cena{background:var(--f3);border-bottom:1px solid var(--linha);min-height:176px;padding:20px;display:grid;place-items:center;font-size:14px;line-height:1.45}
+.dizer{padding:20px;display:grid;grid-template-columns:32px 1fr;gap:12px}
+.dizer>b{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.dizer p+p{margin-top:8px;color:var(--sua)}
+.jan{width:100%;max-width:290px;background:var(--f1);border:1px solid #56658C;border-radius:12px;padding:16px}
+.jan .ops{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;font-weight:700;align-items:center;flex-wrap:wrap}
+.jan .ops span{padding:6px 10px}
+.jan .ops .toque{border:2px solid var(--tx);border-radius:8px}
+.linha-i{display:flex;gap:12px;align-items:center}
+.linha-i strong,.linha-i small{display:block}
+.linha-i small{font-size:12px;color:var(--sua)}
+.prog{height:6px;border-radius:6px;background:var(--linha);margin-top:14px;overflow:hidden}
+.prog:before{content:"";display:block;height:100%;width:68%;background:var(--tx)}
+.liga{margin-left:auto;width:44px;height:26px;border-radius:20px;background:var(--verde);position:relative;flex:none}
+.liga:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#06231A}
+.dupla{display:grid;gap:12px;width:100%;justify-items:center}
+.icone-app{display:grid;justify-items:center;gap:10px;font-weight:700}
+.icone-app svg{width:72px;height:72px}
+.notas{margin-top:48px;display:grid;gap:40px}
+.notas h3{margin-bottom:12px}
+.notas ul{padding-left:20px}
+.notas li{margin-top:8px}
+.notas>div{border-left:2px solid var(--linha);padding-left:20px}
+
+/* novidades */
+.nov{border-top:1px solid var(--linha);text-align:center}
+.nov .larg{max-width:680px}
+.nov .txt{white-space:pre-line;font-size:20px;line-height:1.5;margin-top:20px}
+.nov .sua{margin-top:16px;font-size:14px}
+
+/* perguntas */
+.perg{background:var(--f2);border-block:1px solid var(--linha)}
+details{border-bottom:1px solid var(--linha)}
+.perg .itens{margin-top:24px;border-top:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:10px;height:10px;border:solid var(--sua);border-width:0 2px 2px 0;border-radius:2px;transform:rotate(45deg);margin:-5px 6px 0 0;flex:none;transition:transform .2s}
+details[open] summary:after{transform:rotate(225deg);margin-top:5px}
+details p{color:var(--sua);padding:0 32px 20px 0;max-width:40em}
+
+/* ajuda e rodape */
+.ajuda .larg{display:grid;gap:24px;justify-items:start}
+footer{border-top:1px solid var(--linha);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--sua)}
+footer .larg{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+footer b{color:var(--tx)}
+
+@media(max-width:339px){.troca strong{font-size:44px}.topo .fino{padding:0 14px}}
+@media(min-width:720px){
+ :root{--lado:32px}
+ section{padding:88px 0}
+ h2{font-size:44px}
+ .passos li{grid-template-columns:96px minmax(0,1fr) minmax(0,1.3fr);align-items:baseline;gap:0 24px;padding:32px 0}
+ .passos li>span{font-size:64px;grid-row:auto}
+ .lista{grid-template-columns:repeat(2,1fr)}
+ .lista .largo{grid-column:1/-1}
+ .largo .dupla{grid-template-columns:1fr 1fr;align-items:center;max-width:640px}
+ .notas{grid-template-columns:1fr 1fr}
+ .ajuda .larg{grid-template-columns:1fr auto;align-items:center}
+}
+@media(min-width:1000px){
+ section{padding:112px 0}
+ .hero{padding:0}
+ .hero .larg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:end}
+ .hero .fala{padding:88px 0 96px;align-self:center}
+ h1{font-size:64px}
+ .hero .apoio{font-size:20px;line-height:1.5}
+ .cel{width:340px;margin:56px 0 0 auto}
+ .cel figcaption{padding:0;position:absolute;transform:translate(-190px,-44px);width:150px;text-align:right}
+ .vidro{font-size:14px;padding:16px 18px 0}.v-nav{margin:0 -18px}
+ .passos li:nth-child(2){margin-left:64px}.passos li:nth-child(3){margin-left:128px}
+ .regras .larg{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;align-items:end}
+ .regras h2{grid-column:1/-1}
+ .troca{margin:48px 0 0}.regras dl{margin-top:48px}
+ .regras small{grid-column:2}
+ .inst .cab{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end}
+ .largo{flex-direction:row!important}
+ .largo .cena{flex:1.7;border-bottom:0;border-right:1px solid var(--linha)}
+ .largo .dizer{flex:1;align-content:center;padding:28px}
+ .perg .larg{display:grid;grid-template-columns:1fr 1.6fr;gap:80px}
+ .perg h2{position:sticky;top:112px;align-self:start}
+ .perg .itens{margin-top:0}
+}
+/* entrada das secoes: uma vez so */
+.js .entra{opacity:0;transform:translateY(12px)}
+.js .entra.ok{opacity:1;transform:none;transition:opacity .4s ease-out,transform .4s ease-out}
+details[open] p{animation:abre .2s ease-out}
+@keyframes abre{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .entra{opacity:1;transform:none}.fino:active,.baixar:active{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#E9B949"/><circle cx="32" cy="32" r="22" fill="#0A1226"/><path d="M33 27.300a8 8 0 1 0 .800 9.800v-3.800h-5.300M44.500 28v9M40 32.500h9" fill="none" stroke="#E9B949" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-baixar" viewBox="0 0 24 24"><path d="M4 15.500v1.300C4 19.200 5.300 20.500 7.700 20.500h8.600c2.400 0 3.700-1.300 3.700-3.700v-1.300"/><path d="M12 3.500v11M7.500 10.500c2.200 1 3.700 2.500 4.500 4.500.8-2 2.300-3.500 4.500-4.500"/></symbol><symbol id="i-lista" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="17" rx="4.5" fill="currentColor" fill-opacity=".18"/><rect x="8.5" y="2.5" width="7" height="4.2" rx="2.1" fill="currentColor" fill-opacity=".4" stroke="none"/><path d="M10.3 2.5h3.4a2 2 0 0 1 0 4.2h-3.4a2 2 0 0 1 0-4.2zM8.5 11.5h7M8.5 15.8h4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M2.8 11c0-2 1.2-3.2 3.2-3.2h.8c.9 0 1.3-.5 1.7-1.4.5-1.2 1.2-1.9 2.5-1.9h2c1.3 0 2 .7 2.5 1.9.4.9.8 1.4 1.7 1.4h.8c2 0 3.2 1.2 3.2 3.2v5.3c0 2.2-1.3 3.5-3.5 3.5H6.3c-2.2 0-3.5-1.3-3.5-3.5z" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="13.3" r="3.2"/></symbol><symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".18"/><path d="M12.300 9.200a3.300 3.300 0 1 0 .3 5.100v-1.900h-1.900M16.200 10.900v2.800M14.800 12.300h2.800" stroke-width="1.700"/></symbol><symbol id="i-pix" viewBox="0 0 24 24"><path d="M3 8.3C3 5.8 4.3 4.5 6.8 4.5h8.7c1.7 0 2.7 1 2.7 2.7v.6c1.8.3 2.8 1.5 2.8 3.5v4.9c0 2.5-1.3 3.8-3.8 3.8H6.8C4.3 20 3 18.7 3 16.2z" fill="currentColor" fill-opacity=".18"/><path d="M6.8 8h11.4M16.3 14h.01" stroke-width="2"/></symbol><symbol id="i-amigo" viewBox="0 0 24 24"><circle cx="9" cy="7.8" r="4.2" fill="currentColor" fill-opacity=".18"/><path d="M1.9 18.7c.3-3.2 2.9-4.7 7.1-4.7s6.8 1.5 7.1 4.7c.1 1.1-.6 1.8-1.7 1.8H3.6c-1.1 0-1.8-.7-1.7-1.8z" fill="currentColor" fill-opacity=".18"/><path d="M19.5 8v6M16.5 11h6"/></symbol><symbol id="i-dia" viewBox="0 0 24 24"><rect x="2.8" y="6" width="17" height="15.2" rx="5" fill="currentColor" fill-opacity=".18"/><path d="M2.8 10.8a4.8 4.8 0 0 1 5-4.8h7a4.8 4.8 0 0 1 5 4.8z" fill="currentColor" fill-opacity=".4" stroke="none"/><path d="M7.5 3.5v3.5M13 3.5v3.5M7.6 15l2.6 2.5 4.8-4.7"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".18"/><path d="M12 7v5.2l3.3 1.9"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.9c0-1.1.4-1.9 1.3-2.7l5-4.5c1.4-1.3 3-1.3 4.4 0l5 4.5c.9.8 1.3 1.6 1.3 2.7v4.9c0 2.5-1.3 3.7-3.7 3.7H7.2c-2.4 0-3.7-1.2-3.7-3.7z" fill="currentColor" fill-opacity=".18"/><path d="M9.3 20.5v-3.3a2.7 2.7 0 0 1 5.4 0v3.3"/></symbol><symbol id="i-recibo" viewBox="0 0 24 24"><path d="M4.7 6.5c0-2.2 1.2-3.5 3.5-3.5h7.6c2.3 0 3.5 1.3 3.5 3.5v13c0 1.3-1.1 1.8-2.1 1l-1-.8c-.6-.5-1.2-.5-1.8 0l-1.3 1c-.7.5-1.5.5-2.2 0l-1.3-1c-.6-.5-1.2-.5-1.8 0l-1 .8c-1 .8-2.1.3-2.1-1z" fill="currentColor" fill-opacity=".18"/><path d="M9 8.3h6M9 12.5h3.5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5" fill="currentColor" fill-opacity=".18"/><path d="M3.8 19.2c.4-3.6 3.5-5.2 8.2-5.2s7.8 1.6 8.2 5.2c.1 1.1-.6 1.8-1.7 1.8h-13c-1.1 0-1.8-.7-1.7-1.8z" fill="currentColor" fill-opacity=".18"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.8c5.3 0 9.2 3 9.2 7.3s-3.9 7.3-9.2 7.3c-1 0-1.9-.1-2.8-.3-1.2 1.3-2.8 2.1-4.6 2.3.7-1 1-2.3.8-3.6-1.7-1.3-2.6-3.3-2.6-5.7 0-4.3 3.9-7.3 9.2-7.3z" fill="currentColor" fill-opacity=".18"/><path d="M8 11.2h.01M12 11.2h.01M16 11.2h.01" stroke-width="2.6"/></symbol><symbol id="i-estrela" viewBox="0 0 24 24"><path d="M10.9 5Q12 3.2 13.1 5L14.6 7.7Q15.1 8.5 16.1 8.7L19.1 9.4Q21.1 9.8 19.7 11.4L17.7 13.7Q17 14.4 17.1 15.4L17.4 18.5Q17.6 20.6 15.7 19.7L12.9 18.5Q12 18.1 11.1 18.5L8.3 19.7Q6.4 20.6 6.6 18.5L6.9 15.4Q7 14.4 6.3 13.7L4.3 11.4Q2.9 9.8 4.9 9.4L7.9 8.7Q8.9 8.5 9.4 7.7z" fill="currentColor" fill-opacity=".18"/></symbol><symbol id="i-conta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".18"/><path d="M7.8 12.5l3 2.9 5.4-6" stroke-width="2.4"/></symbol><symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3c2 1.700 4.500 2.500 7.500 2.500 0 7-1.500 12.500-7.500 15.500-6-3-7.500-8.500-7.500-15.500C7.500 5.500 10 4.700 12 3z" fill="currentColor" fill-opacity=".18"/><path d="M12 8.500v4M12 16h.01"/></symbol><symbol id="i-sino" viewBox="0 0 24 24"><path d="M5.1 15.3c1.2-1.4 1-3.2 1.2-5C6.7 7 8.8 5 12 5s5.3 2 5.7 5.3c.2 1.8 0 3.6 1.2 5 .9 1.1.4 2.2-1 2.2H6.1c-1.4 0-1.9-1.1-1-2.2z" fill="currentColor" fill-opacity=".18"/><path d="M9.8 21c1.3.8 3.1.8 4.4 0"/></symbol></svg>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo"><div class="larg">
+  <a class="marca" href="#conteudo"><svg aria-hidden="true"><use href="#logo"/></svg>Ganha Mais</a>
+  <a class="fino" href="#baixar">Baixar</a>
+</div></header>
+
+<main id="conteudo">
+<section class="hero"><div class="larg">
+  <div class="fala">
+    <h1>Faça a tarefa. Envie o print. Receba no Pix.</h1>
+    <p class="apoio">O Ganha Mais é um aplicativo para Android. Cada tarefa aprovada vira pontos, e os pontos viram dinheiro.</p>
+    <div class="acao" id="baixar">
+      <a class="baixar parado" id="botao" role="link" aria-disabled="true"><svg class="i" aria-hidden="true"><use href="#i-baixar"/></svg><span id="botaoTxt">Verificando a versão...</span></a>
+      <p class="meta" id="meta" hidden></p>
+      <div id="recado" role="status" aria-live="polite"></div>
+      <noscript><p class="aviso">Para baixar, ligue o JavaScript do navegador e abra esta página de novo.</p></noscript>
+      <div class="convite" id="convite" hidden><div>Código do seu convite<b id="codigo"></b><span class="sua">Cole ao criar a conta no aplicativo.</span></div><button class="fino" id="copiaCodigo" type="button">Copiar código</button></div>
+    </div>
+  </div>
+  <figure class="cel">
+    <div class="corpo" role="img" aria-label="Desenho da tela inicial do aplicativo, com um saldo de exemplo e três tarefas de exemplo"><div class="vidro" aria-hidden="true">
+      <div class="barra"></div>
+      <div class="v-topo"><span><svg class="logo"><use href="#logo"/></svg>Ganha Mais</span><span><svg class="i"><use href="#i-sino"/></svg><svg class="i"><use href="#i-dia"/></svg></span></div>
+      <div class="v-saldo"><span class="sua">Saldo de exemplo</span><b><svg><use href="#logo"/></svg>2.500 pts</b><em>R$ 2,50</em></div>
+      <div class="v-t"><i><svg class="i"><use href="#i-estrela"/></svg></i><span class="sua"><strong>Avaliar um app</strong>Exemplo</span><u>+500</u></div>
+      <div class="v-t"><i><svg class="i"><use href="#i-lista"/></svg></i><span class="sua"><strong>Responder perguntas</strong>Exemplo</span><u>+300</u></div>
+      <div class="v-t"><i><svg class="i"><use href="#i-user"/></svg></i><span class="sua"><strong>Criar um cadastro</strong>Exemplo</span><u>+800</u></div>
+      <div class="v-nav"><svg class="i"><use href="#i-home"/></svg><svg class="i"><use href="#i-amigo"/></svg><svg class="i"><use href="#i-recibo"/></svg><svg class="i"><use href="#i-pix"/></svg></div>
+    </div></div>
+    <figcaption>Imagem ilustrativa</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="larg entra">
+  <h2>Como funciona</h2>
+  <ol class="passos">
+    <li><span aria-hidden="true">1</span><h3>Escolha uma tarefa</h3><p>Crie sua conta no aplicativo. Cada tarefa mostra quantos pontos vale e o que você precisa fazer.</p></li>
+    <li><span aria-hidden="true">2</span><h3>Faça e envie o print</h3><p>Siga as regras da tarefa, tire um print da tela e envie por dentro do aplicativo.</p></li>
+    <li><span aria-hidden="true">3</span><h3>Receba e saque por Pix</h3><p>Quando o print é aprovado, os pontos entram no seu saldo.</p></li>
+  </ol>
+</div></section>
+
+<section class="regras"><div class="larg entra">
+  <h2>Regras claras</h2>
+  <p class="troca"><span>1.000 pontos valem</span><strong>R$ 1,00</strong></p>
+  <dl>
+    <div><dt>Saque mínimo</dt><dd>R$ 10,00</dd></div>
+    <div><dt>Para fazer o primeiro saque</dt><dd>2 tarefas aprovadas</dd></div>
+    <div><dt>Amigo convidado com 2 tarefas aprovadas</dt><dd>R$ 1,00 para você</dd></div>
+    <div><dt>Check-in, uma vez por dia</dt><dd>Bônus em pontos</dd></div>
+  </dl>
+  <small>Os pontos só entram depois que o print é aprovado.</small>
+</div></section>
+
+<section class="inst" id="instalar" tabindex="-1"><div class="larg">
+  <div class="cab entra"><h2>Como instalar</h2><p class="sua">São cinco passos. Os avisos que o celular mostra são normais para um aplicativo que não vem da Play Store. As telas podem mudar um pouco de um celular para outro.</p></div>
+  <ol class="lista">
+    <li class="entra"><div class="cena" aria-hidden="true"><div class="jan"><div class="linha-i"><svg class="i"><use href="#i-baixar"/></svg><span><strong>Ganha Mais</strong><small>Baixando...</small></span></div><div class="prog"></div></div></div>
+      <div class="dizer"><b aria-hidden="true">1</b><p>Toque em “Baixar o Ganha Mais” e espere terminar.</p></div></li>
+    <li class="entra"><div class="cena" aria-hidden="true"><div class="dupla"><div class="jan"><div class="linha-i"><svg class="i"><use href="#i-conta"/></svg><span><strong>Download concluído</strong><small>Toque para abrir</small></span></div></div></div></div>
+      <div class="dizer"><b aria-hidden="true">2</b><p>Abra o arquivo baixado. Ele fica na barra de notificações ou no app Arquivos, na pasta Downloads.</p></div></li>
+    <li class="entra largo"><div class="cena" aria-hidden="true"><div class="dupla"><div class="jan">Por segurança, o telefone não permite instalar apps desta fonte.<div class="ops"><span class="sua">Cancelar</span><span class="toque">Configurações</span></div></div><div class="jan"><div class="linha-i"><strong>Permitir desta fonte</strong><i class="liga"></i></div></div></div></div>
+      <div class="dizer"><b aria-hidden="true">3</b><div><p>Se aparecer este aviso, toque em Configurações e ative “Permitir desta fonte”.</p><p>Depois volte e toque em Instalar.</p></div></div></li>
+    <li class="entra"><div class="cena" aria-hidden="true"><div class="jan"><div class="linha-i"><svg class="i"><use href="#i-escudo"/></svg><strong>Aviso do Play Protect</strong></div><div class="ops"><span class="sua">Mais detalhes</span><span class="toque">Instalar mesmo assim</span></div></div></div>
+      <div class="dizer"><b aria-hidden="true">4</b><div><p>Se o Google Play Protect avisar, toque em “Mais detalhes” ou “Instalar mesmo assim”.</p><p>O aviso aparece porque o app não está na Play Store. Se você baixou de outro endereço, não instale.</p></div></div></li>
+    <li class="entra"><div class="cena" aria-hidden="true"><div class="icone-app"><svg><use href="#logo"/></svg>Ganha Mais</div></div>
+      <div class="dizer"><b aria-hidden="true">5</b><p>Pronto. Abra o Ganha Mais e crie sua conta.</p></div></li>
+  </ol>
+  <div class="notas entra">
+    <div><h3>Atualizar o app</h3><p>Quando existe uma versão nova, o aplicativo avisa sozinho. É só tocar em “Atualizar agora”.</p><p class="sua" style="margin-top:8px">Também dá para baixar aqui e instalar por cima. Seu saldo continua, porque fica na sua conta e não no celular.</p></div>
+    <div><h3>Deu erro?</h3><ul><li>Apareceu “App não instalado”: baixe de novo e tente outra vez.</li><li>Continua: apague o app antigo e instale de novo. Depois entre com a mesma conta.</li><li>O arquivo não baixa: abra este endereço no Chrome, fora do Telegram ou do WhatsApp.</li><li>Nada resolveu: <a href="https://t.me/ganhamaisoficial12" target="_blank" rel="noopener noreferrer">mande mensagem ao suporte</a>.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="nov" id="novidades" hidden><div class="larg">
+  <h2>Novidades desta versão</h2>
+  <p class="txt" id="novTxt"></p>
+  <p class="sua" id="novData"></p>
+</div></section>
+
+<section class="perg"><div class="larg entra">
+  <h2>Perguntas frequentes</h2>
+  <div class="itens">
+    <details><summary>O Ganha Mais é seguro?</summary><p>O aplicativo é instalado de fora da Play Store, e por isso o Android mostra avisos. O caminho oficial é baixar só deste endereço. Se alguém mandar o arquivo por mensagem, não instale: venha até aqui.</p></details>
+    <details><summary>Por que não está na Play Store?</summary><p>Por enquanto, a distribuição é feita por este site.</p></details>
+    <details><summary>Funciona em iPhone?</summary><p>Não. Só em celular com Android 5 ou mais novo.</p></details>
+    <details><summary>Quanto custa?</summary><p>Nada. Baixar e usar é gratuito.</p></details>
+    <details><summary>Como recebo o dinheiro?</summary><p>Por Pix, a partir de R$ 10,00 e depois de 2 tarefas aprovadas. Você faz o pedido no aplicativo, e a equipe analisa e paga.</p></details>
+    <details><summary>Quanto tempo leva o saque?</summary><p>O pedido entra na fila e aparece como Pago quando for liberado.</p></details>
+    <details><summary>Não consigo entrar na minha conta</summary><p>Fale com o suporte pelo Telegram. O botão está logo abaixo.</p></details>
+    <details><summary>Como atualizo o aplicativo?</summary><p>Ele avisa sozinho quando existe versão nova. Toque em “Atualizar agora”. Se preferir, baixe aqui e instale por cima: seu saldo continua na conta.</p></details>
+    <details><summary>Ocupa muito espaço?</summary><p id="espaco">O tamanho do arquivo aparece embaixo do botão de baixar quando está disponível.</p></details>
+  </div>
+</div></section>
+
+<section class="ajuda"><div class="larg entra">
+  <div><h2>Precisa de ajuda?</h2><p class="sua" style="margin-top:16px;max-width:34em">Conte o que aconteceu e, se puder, mande uma foto da tela.</p></div>
+  <a class="fino" href="https://t.me/ganhamaisoficial12" target="_blank" rel="noopener noreferrer" style="min-height:56px;padding:0 24px"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Falar com o suporte no Telegram</a>
+</div></section>
+</main>
+
+<footer><div class="larg"><b>Ganha Mais</b><span>Aplicativo para Android. Baixe somente por este site.</span></div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var OFICIAL='https://ganhamaisoficial.github.io/2/';
+  function $(id){return document.getElementById(id);}
+  var botao=$('botao'),txt=$('botaoTxt'),meta=$('meta'),recado=$('recado');
+  var ua=navigator.userAgent||'',plat=(navigator.userAgentData&&navigator.userAgentData.platform)||'';
+  var android=/android/i.test(ua)||/android/i.test(plat);
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function curto(v,max){return typeof v==='string'&&v.trim()&&v.trim().length<=max?v.trim():'';}
+  function oficial(u){
+    if(typeof u!=='string')return '';
+    try{var x=new URL(u);return x.href.indexOf(OFICIAL)===0&&/\.apk$/i.test(x.pathname)?x.href:'';}catch(e){return '';}
+  }
+  function parar(t){botao.removeAttribute('href');botao.removeAttribute('download');botao.setAttribute('aria-disabled','true');botao.classList.add('parado');txt.textContent=t;}
+  function avisar(t,rotulo,fn){
+    recado.textContent='';if(!t)return;
+    var c=document.createElement('div'),p=document.createElement('p');c.className='aviso';p.textContent=t;c.appendChild(p);
+    if(rotulo){var b=document.createElement('button');b.type='button';b.className='fino';b.textContent=rotulo;b.onclick=function(){fn(b,c);};c.appendChild(b);}
+    recado.appendChild(c);
+  }
+  function copiar(t,b,caixa){
+    var antes=b.textContent;
+    function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent=antes;},2500);}
+    function planoB(){
+      var i=document.createElement('input');i.className='endereco';i.readOnly=true;i.value=t;i.setAttribute('aria-label','Texto para copiar');
+      caixa.appendChild(i);i.focus();i.select();var foi=false;
+      try{foi=document.execCommand('copy');}catch(e){}
+      if(foi){i.remove();b.focus();ok();}else{b.hidden=true;}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,planoB);}else{planoB();}
+  }
+  function limpar(){meta.hidden=true;$('novidades').hidden=true;}
+
+  function mostrar(d){
+    var link=oficial(d.arquivo),tam=curto(d.tamanho,20),data=curto(d.data,20),nov=typeof d.novidades==='string'?d.novidades.trim():'';
+    meta.textContent=['Versão '+d.versao,tam,'Android 5 ou mais novo'].filter(Boolean).join(' · ');meta.hidden=false;
+    if(android){
+      botao.href=link;botao.setAttribute('download','');botao.removeAttribute('aria-disabled');botao.classList.remove('parado');txt.textContent='Baixar o Ganha Mais';avisar('');
+    }
+    if(nov){$('novTxt').textContent=nov;$('novData').textContent='Versão '+d.versao+(data?', publicada em '+data:'');$('novidades').hidden=false;}
+    if(tam)$('espaco').textContent='O arquivo para baixar tem '+tam+'. Depois de instalado, o celular pode mostrar um número um pouco maior.';
+  }
+  function buscar(){
+    limpar();
+    if(android){parar('Verificando a versão...');avisar('');}
+    fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      if(!d||typeof d.versao!=='number'||!isFinite(d.versao)||d.versao<1||Math.floor(d.versao)!==d.versao||!oficial(d.arquivo))throw 0;
+      mostrar(d);
+    }).catch(function(){
+      limpar();
+      if(android){parar('Baixar o Ganha Mais');avisar('Não consegui buscar a versão agora. Confira a internet e tente de novo.','Tentar de novo',buscar);}
+    });
+  }
+  botao.addEventListener('click',function(e){
+    if(!botao.href){e.preventDefault();return;}
+    avisar('Baixando... Quando terminar, abra o arquivo na barra de notificações ou em Downloads.');
+    setTimeout(function(){$('instalar').scrollIntoView({behavior:calmo?'auto':'smooth'});},1600);
+  });
+  if(!android){
+    parar('Baixar o Ganha Mais');
+    avisar('O Ganha Mais é para celular Android. Abra este endereço no seu Android.','Copiar o endereço',function(b,c){copiar(OFICIAL,b,c);});
+  }
+  // link de convite: mostra o codigo para a pessoa colar no cadastro
+  try{
+    var ref=new URLSearchParams(location.search).get('ref')||'';
+    if(/^[A-Za-z0-9_-]{4,32}$/.test(ref)){$('codigo').textContent=ref;$('convite').hidden=false;$('copiaCodigo').onclick=function(){copiar(ref,this,$('convite'));};}
+  }catch(e){}
+  buscar();
+
+  // entrada suave, uma vez so
+  if(!calmo&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ok');o.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.entra').forEach(function(e){o.observe(e);});
+  }
+})();
+</script>
+</body>
+</html>
